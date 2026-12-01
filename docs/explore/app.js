@@ -5,7 +5,7 @@ const TEXT = {
     instituteName:'Grønlands Naturinstitut',
     exploreIntro:'Opdag hvaler, sæler og hvalrosser i rigtige flyfotos fra Arktis.',
     exploreDescription:'{total} flyfotoudsnit i dette spor · op til {size} ad gangen.',
-    chooseTrack:'Vælg et billedspor', starterTrack:'Startspor', challengeTrack:'Udfordring',
+    chooseTrack:'Vælg et billedspor', starterTrack:'Start her', challengeTrack:'Udfordring',
     starterDetails:'{count} billeder · tydeligere dyr og lidt åbent vand.',
     challengeDetails:'{count} billeder · svagere spor, bølger og genskin.',
     startSet:'Start et billedsæt', nextSet:'Næste billedsæt', resumeSet:'Fortsæt billedsættet',
