@@ -41,3 +41,5 @@
   padding: .42rem .7rem;
 }
 #hint:hover, #hint[aria-pressed="true"] { background: #f8dfa1; }
+.dfo-credit { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .75rem; }
+.dfo-credit img { width: min(8.5rem, 100%); height: auto; }

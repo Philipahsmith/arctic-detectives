@@ -27,6 +27,7 @@
   border-radius: 0;
   cursor: crosshair;
   user-select: none;
+  touch-action: none;
 }
 
 .practice-stage #art {
@@ -79,10 +80,30 @@
   font-variant-numeric: tabular-nums;
 }
 
-.practice-stage .hit-marker {
-  width: clamp(1.25rem, 4vw, 1.7rem);
-  height: clamp(1.25rem, 4vw, 1.7rem);
-  border-width: 1px;
+.practice-stage.panning { cursor: grab; }
+.practice-stage.panning:active { cursor: grabbing; }
+.practice-zoom button[aria-pressed="true"] {
+  border-color: #0e595c;
+  background: #0e595c;
+  color: white;
+}
+
+.practice-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #c9ffeb;
+  background: #b9ffdb17;
+  box-shadow: 0 0 0 1px #103b36;
+}
+
+.practice-box.drawing {
+  border-color: #fff3bd;
+  background: #fff3bd22;
+}
+
+.practice-box.retry-box {
+  border: 2px dashed #ffca7b;
+  background: #ffca7b14;
 }
 
 .practice-stage .hit-marker.clue {

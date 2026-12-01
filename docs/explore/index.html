@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./tracks.css">
   <link rel="stylesheet" href="./species.css">
+  <link rel="stylesheet" href="./teacher-export.css">
   <script src="./species.js" defer></script>
+  <script src="./teacher-export.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -90,7 +92,26 @@
             <button class="species selected" data-species="unknown"><span class="unknown-icon">?</span><span data-i18n="unknown">Ved ikke</span></button>
           </div>
           <p class="subtle species-tip" data-i18n="speciesTip">Vælg et dyr før du tegner, eller klik på en firkant for at ændre den.</p>
-          <div class="edit-buttons"><button id="undo" class="secondary" data-i18n="undo">↶ Fortryd</button><button id="delete-box" class="secondary" data-i18n="remove">Slet firkant</button></div>
+          <div class="edit-buttons">
+            <button id="undo" class="secondary" data-i18n="undo">↶ Fortryd</button>
+            <button id="delete-box" class="secondary" data-i18n="remove">Slet firkant</button>
+            <button id="select-boxes" class="secondary box-select-button" type="button" aria-pressed="false" hidden>Vælg firkanter</button>
+          </div>
+          <p class="subtle box-select-tip" id="box-select-tip" hidden></p>
+          <p class="subtle" id="selected-box-count" role="status" hidden></p>
+          <details class="box-selection-list" id="box-selection-list-panel" hidden>
+            <summary data-i18n="boxSelectionList">Vælg fra en liste</summary>
+            <div class="box-selection-options" id="box-selection-list"></div>
+          </details>
+          <div class="species-detail-panel" id="box-age-panel" hidden>
+            <label for="box-age-choice" id="box-age-target"></label>
+            <select id="box-age-choice">
+              <option id="box-age-mixed" value="mixed" data-i18n="ageMixed" disabled hidden>Forskellige aldre</option>
+              <option value="unknown" data-i18n="ageUnknown">Ukendt alder</option>
+              <option value="adult" data-i18n="ageAdult">Voksen</option>
+              <option value="calf" data-i18n="ageCalf">Kalv/unge</option>
+            </select>
+          </div>
           <div class="species-detail" id="species-detail" hidden>
             <button class="species-detail-toggle" type="button" id="species-detail-toggle" aria-expanded="false" aria-controls="species-detail-panel">Hvilken art er det?</button>
             <p class="species-detail-nudge" id="species-detail-nudge" hidden></p>
@@ -99,7 +120,7 @@
               <select id="species-detail-choice" aria-describedby="species-detail-help"></select>
               <p class="species-detail-help" id="species-detail-help"></p>
             </div>
-            <label class="species-detail-additional">
+            <label class="species-detail-additional" id="species-detail-additional-field">
               <input id="species-detail-additional" type="checkbox" aria-describedby="species-detail-additional-help">
               <span id="species-detail-additional-label"></span>
             </label>
@@ -124,11 +145,31 @@
     <img src="../branding/ginr.webp" width="44" height="44" alt="">
     <span><strong data-i18n="instituteName">Grønlands Naturinstitut</strong><small>Pinngortitaleriffik</small></span>
   </div>
-  <span id="dfo-credit" data-i18n="dfoCredit" hidden>HACS 2023 flyfotos © Fisheries and Oceans Canada (DFO).</span>
+  <div id="dfo-credit" class="dfo-credit" hidden>
+    <img src="../branding/dfo.webp" width="526" height="130" alt="">
+    <span data-i18n="dfoCredit">HACS 2023 flyfotos © Fisheries and Oceans Canada (DFO).</span>
+  </div>
   <span data-i18n="localOnly">Svar gemmes i denne browser.</span>
   <button id="download-results" class="secondary small" data-i18n="downloadResults" hidden>Download svar</button>
-  <button id="download-observations" class="secondary small" type="button" hidden>Download observationer</button>
 </footer>
+<dialog id="teacher-export-dialog" class="teacher-export-dialog" aria-labelledby="teacher-export-title" aria-describedby="teacher-export-about">
+  <div class="dialog-heading">
+    <h2 id="teacher-export-title">Underviser · denne browser</h2>
+    <button class="secondary small" type="button" id="teacher-export-close">Luk</button>
+  </div>
+  <p id="teacher-export-about"></p>
+  <p class="teacher-export-scope" id="teacher-export-scope"></p>
+  <form id="teacher-export-form" autocomplete="off">
+    <label for="teacher-export-key" id="teacher-export-key-label">Underviserens nøgle</label>
+    <input type="password" id="teacher-export-key" autocomplete="off" spellcheck="false" maxlength="128" required autofocus>
+    <button class="primary" type="submit" id="teacher-export-unlock">Vis download</button>
+    <p class="teacher-export-feedback" id="teacher-export-feedback" role="status"></p>
+  </form>
+  <div id="teacher-export-result" hidden>
+    <p id="teacher-export-count" role="status"></p>
+    <button class="primary" type="button" id="teacher-export-download">Download observationer</button>
+  </div>
+</dialog>
 <dialog id="info-dialog"><div class="dialog-heading"><h2 data-i18n="howItWorks">Sådan gør I</h2><button class="round close-dialog" aria-label="Close">×</button></div><ol class="how-list"><li data-i18n="help1">Kig efter dyr i billedet. I må gerne zoome og flytte rundt.</li><li data-i18n="help2">Tegn en firkant om hvert dyr. Vælg hval, sæl, hvalros eller ved ikke.</li><li data-i18n="help3">Tryk “Gem & næste”. Hvis du ikke kan se noget, eller er i tvivl, så brug de andre knapper.</li></ol><p class="kind-note" data-i18n="help4">Billeder kan være svære, også for voksne. Der er ingen konkurrence — jeres iagttagelser hjælper.</p><p class="subtle" data-i18n="keyboard">Tastatur: + / − zoom · mellemrum + træk flytter · Delete sletter valgt firkant · Ctrl+Z fortryder.</p><button class="primary close-dialog" data-i18n="gotIt">Det er forstået!</button></dialog>
 <dialog id="overview-dialog" class="overview-dialog"><div class="dialog-heading"><div><h2 data-i18n="wholePhoto">Hele fotoet</h2><p class="subtle" data-i18n="overviewHelp">Den gule firkant viser det udsnit, I arbejder med.</p></div><button class="round close-dialog" aria-label="Close">×</button></div><canvas id="overview-canvas"></canvas><button class="primary close-dialog" data-i18n="backToPicture">Tilbage til billedet</button></dialog>
 <dialog id="confirm-dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="button-row"><button id="confirm-no" class="secondary" data-i18n="cancel">Annuller</button><button id="confirm-yes" class="primary" data-i18n="yesContinue">Ja, fortsæt</button></div></dialog>

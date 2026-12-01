@@ -21,8 +21,10 @@
       close: 'Hide species choices',
       nudge: 'Ready to try a more specific identification?',
       target: number => 'Species for box ' + number,
+      targets: count => 'Species for ' + count + ' selected boxes',
       explanation: 'Choose a species only if the photo shows enough detail. These are possible labels.',
-      placeholder: 'Choose a species',
+      placeholder: 'No specific species',
+      mixed: 'Mixed species',
       whale: 'Whales',
       seal: 'Seals',
       additional: 'Possible additional sighting',
@@ -33,8 +35,10 @@
       close: 'Skjul artsvalg',
       nudge: 'Klar til at prøve at vælge en art?',
       target: number => 'Art for firkant ' + number,
+      targets: count => 'Art for ' + count + ' valgte firkanter',
       explanation: 'Vælg kun en art, hvis billedet viser nok detaljer. Listen viser mulige valg.',
-      placeholder: 'Vælg en art',
+      placeholder: 'Ingen bestemt art',
+      mixed: 'Forskellige arter',
       whale: 'Hvaler',
       seal: 'Sæler',
       additional: 'Mulig ekstra observation',
@@ -49,6 +53,7 @@
   const explanation = document.getElementById('species-detail-help');
   const nudge = document.getElementById('species-detail-nudge');
   const select = document.getElementById('species-detail-choice');
+  const additionalField = document.getElementById('species-detail-additional-field');
   const additional = document.getElementById('species-detail-additional');
   const additionalLabel = document.getElementById('species-detail-additional-label');
   const additionalHelp = document.getElementById('species-detail-additional-help');
@@ -57,6 +62,7 @@
   let open = false;
   let introduced = false;
   let optionLanguage;
+  let mixedOption;
 
   function label(detail, lang) {
     return details[detail]?.[lang === 'da' ? 'da' : 'en'] || '';
@@ -72,7 +78,9 @@
   function updateOptions(lang, words) {
     if (optionLanguage === lang) return;
     optionLanguage = lang;
-    select.replaceChildren(option('', words.placeholder));
+    mixedOption = option('mixed', words.mixed);
+    mixedOption.disabled = true;
+    select.replaceChildren(mixedOption, option('', words.placeholder));
     for (const family of ['whale', 'seal']) {
       const group = document.createElement('optgroup');
       group.label = words[family];
@@ -87,11 +95,10 @@
   function render(options) {
     if (!root) return;
     if (!options.enabled || options.caseId !== state?.caseId) open = false;
-    const index = options.selected >= 0 ? options.selected : options.boxes.length - 1;
-    const box = options.boxes[index];
-    state = {...options, index};
-    if (!box) open = false;
-    root.hidden = !options.enabled || !box;
+    const {targets} = options;
+    state = options;
+    root.hidden = !options.enabled || !targets.length;
+    if (root.hidden) open = false;
     if (root.hidden) return;
 
     const lang = options.lang === 'da' ? 'da' : 'en';
@@ -101,36 +108,44 @@
     toggle.setAttribute('aria-expanded', String(open));
     nudge.hidden = open || introduced || (options.started ?? 0) < 3;
     nudge.textContent = words.nudge;
-    additional.disabled = Boolean(options.saving);
-    additional.checked = Boolean(box.possible_additional_sighting);
+    const single = targets.length === 1;
+    additionalField.hidden = !single;
+    additionalHelp.hidden = !single;
+    additional.disabled = Boolean(options.saving) || !single;
+    additional.checked = single && Boolean(options.boxes[targets[0]].possible_additional_sighting);
     additionalLabel.textContent = words.additional;
-    additionalHelp.textContent = words.additionalHelp(index + 1);
+    additionalHelp.textContent = single ? words.additionalHelp(targets[0] + 1) : '';
     panel.hidden = !open;
     if (!open) return;
 
-    targetLabel.textContent = words.target(index + 1);
+    targetLabel.textContent = single ? words.target(targets[0] + 1) : words.targets(targets.length);
     explanation.textContent = words.explanation;
     updateOptions(lang, words);
     select.disabled = Boolean(options.saving);
-    select.value = label(box.species_detail, lang) ? box.species_detail : '';
+    const selectedDetails = new Set(targets.map(index => {
+      const value = options.boxes[index].species_detail;
+      return label(value, lang) ? value : '';
+    }));
+    mixedOption.hidden = selectedDetails.size === 1;
+    select.value = selectedDetails.size === 1 ? selectedDetails.values().next().value : 'mixed';
   }
 
   if (toggle && select) {
     toggle.addEventListener('click', () => {
-      if (!state?.enabled || state.saving || state.index < 0) return;
+      if (!state?.enabled || state.saving || !state.targets.length) return;
       open = !open;
       if (open) introduced = true;
       render(state);
       if (open) select.focus();
     });
     select.addEventListener('change', () => {
-      if (!open || state.saving || state.index < 0) return;
+      if (!open || state.saving || !state.targets.length) return;
       const detail = select.value;
-      state.onChange(state.index, detail, details[detail]?.family ?? null);
+      if (detail !== 'mixed') state.onChange(state.targets, detail, details[detail]?.family ?? null);
     });
     additional.addEventListener('change', () => {
-      if (!state?.enabled || state.saving || state.index < 0) return;
-      state.onAdditionalChange(state.index, additional.checked);
+      if (!state?.enabled || state.saving || state.targets.length !== 1) return;
+      state.onAdditionalChange(state.targets[0], additional.checked);
     });
   }
 

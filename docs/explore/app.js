@@ -12,6 +12,11 @@ const TEXT = {
     setComplete:'Dit billedsæt er færdigt. Vælg næste sæt for at se flere billeder.',
     allComplete:'Du har gennemgået alle billederne i dette spor. Start en ny runde for at blande dem igen.',
     startCycle:'Bland alle billeder igen', exploreHome:'Tilbage til start', pauseExplore:'Du kan fortsætte billedsættet her.',
+    boxSelect:'Vælg firkanter', boxSelectionList:'Vælg fra en liste',
+    boxSelectTip:'Træk omkring flere firkanter, eller tryk på en firkant for at vælge eller fravælge den.',
+    boxSelected:'1 firkant valgt', boxesSelected:'{count} firkanter valgt', boxLabel:'Firkant {number}: {label}',
+    deleteBoxes:'Slet valgte firkanter', ageBox:'Alder · firkant {number}', ageBoxes:'Alder · {count} valgte firkanter',
+    ageMixed:'Forskellige aldre', ageUnknown:'Ukendt alder', ageAdult:'Voksen', ageCalf:'Kalv/unge',
 
     pilotTitle:'Undersøg billederne', fieldLink:'Åbn undersøgelsesrunden', reviewerCode:'Deltagerkode', reviewerHelp:'Brug koden fra din underviser, fx R01.', dfoCredit:'HACS 2023 flyfotos © Fisheries and Oceans Canada (DFO).', downloadResults:'Download svar', exportReminder:'Download dine svar og giv filen til din underviser.', pilotInfo:'Billedsæt {block} · {count} billeder. Kig på hele billedet, og tegn en firkant om hvert dyr, du kan se. Arbejd selvstændigt.', pilotDraw:'Markér hvert synligt dyr. Vælg “Ved ikke” ved usikker art, eller “Jeg er ikke sikker”, hvis du er i tvivl om, hvad billedet viser.', pilotStart:'Start billedsættet', pilotResume:'Fortsæt billedsættet', invalidCode:'Indtast din deltagerkode, fx R01.', invalidBlock:'Billedsættet findes ikke. Brug linket fra din underviser.', practiceLink:'Øv dig først',
     localOnly:'Svar gemmes i denne browser.', storageUnavailable:'Browseren kunne ikke gemme. Du kan fortsætte, mens siden er åben.', packUnavailable:'Billederne kunne ikke indlæses.',
@@ -31,6 +36,11 @@ const TEXT = {
     setComplete:'You’ve finished this set. Choose the next set to see more pictures.',
     allComplete:'You’ve gone through every picture in this track. Start a new round to shuffle them again.',
     startCycle:'Shuffle all photos again', exploreHome:'Back to start', pauseExplore:'You can resume this set here.',
+    boxSelect:'Select boxes', boxSelectionList:'Select from a list',
+    boxSelectTip:'Drag around several boxes, or tap a box to select or deselect it.',
+    boxSelected:'1 box selected', boxesSelected:'{count} boxes selected', boxLabel:'Box {number}: {label}',
+    deleteBoxes:'Delete selected boxes', ageBox:'Age · box {number}', ageBoxes:'Age · {count} selected boxes',
+    ageMixed:'Mixed ages', ageUnknown:'Unknown age', ageAdult:'Adult', ageCalf:'Calf/young',
 
     pilotTitle:'Explore the images', fieldLink:'Open the annotation round', reviewerCode:'Participant code', reviewerHelp:'Use the code from your teacher, for example R01.', dfoCredit:'HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO).', downloadResults:'Download answers', exportReminder:'Download your answers and give the file to your teacher.', pilotInfo:'Set {block} · {count} images. Check the whole image and draw a box around every animal you can see. Work independently.', pilotDraw:'Mark every visible animal. Use “Not sure” for an uncertain species, or “I’m not sure” for an uncertain picture.', pilotStart:'Start the image set', pilotResume:'Continue the image set', invalidCode:'Enter your participant code, for example R01.', invalidBlock:'This image set could not be found. Use the link from your teacher.', practiceLink:'Practise first',
     localOnly:'Answers are saved in this browser.', storageUnavailable:'This browser could not save. You can keep exploring while this page stays open.', packUnavailable:'The pictures could not be loaded.',
@@ -52,10 +62,11 @@ const trackSessions = new Map();
 let track = exploreTracks[0];
 let block = null;
 let pack=null,session=null,mode=ls.get('arctic.pages.mode','boxes'),index=0,current=null,image=null;
-let boxes=[],selected=-1,species='unknown',undoStack=[],hintPoints=[],hintVisible=false,hintUsed=false,overviewUsed=false;
+let boxes=[],selection=new Set(),selecting=false,species='unknown',undoStack=[],hintPoints=[],hintVisible=false,hintUsed=false,overviewUsed=false;
 let scale=1,ox=0,oy=0,canvasW=1,canvasH=1,drag=null,pan=false,space=false,saving=false,loadSequence=0;
 let entered=Date.now(),elapsedBase=0,dirty=false,toastTimer;
 const colors={whale:'#8ce1d7',seal:'#f5ce76',walrus:'#f0a589',unknown:'#ffffff'};
+const ageLabels = {unknown:'ageUnknown', adult:'ageAdult', calf:'ageCalf'};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const canvas=$('annotation-canvas'),ctx=canvas.getContext('2d');
@@ -95,6 +106,7 @@ function updateMode(){
   $('picture-tip').textContent=t(mode==='spot'?'spotTip':'drawTip');
   $('save-next').textContent=t(mode==='spot'?'yesAnimal':'saveNext');
   $('canvas-holder').classList.toggle('moving',pan||mode==='spot'||space);
+  $('canvas-holder').classList.toggle('selecting-boxes', selecting && mode === 'boxes' && !pan && !space);
 }
 function setMode(m){mode=m;ls.set('arctic.pages.mode',mode);updateMode();}
 function reviewerCode() {
@@ -163,9 +175,9 @@ function persistObservations(incoming) {
 }
 
 function updateObservationDownload() {
-  const button = $('download-observations');
-  button.textContent = lang === 'da' ? 'Download observationer' : 'Download observations';
-  button.hidden = !realExplore() || Object.keys(readObservations()).length === 0;
+  const enabled = realExplore();
+  if (enabled) readObservations();
+  window.ArcticTeacherExport?.update({enabled, lang, getExport: observationExport});
 }
 
 function shuffle(ids) {
@@ -310,7 +322,10 @@ async function openCase(nextIndex) {
     const committed = session.responses[picture.id];
     const stored = draft || committed;
     boxes = mode === 'boxes' ? clone(stored?.boxes || []) : [];
-    selected = -1;
+    selection = new Set();
+    selecting = false;
+    $('canvas-holder').classList.remove('selecting-boxes');
+    $('box-selection-list-panel').open = false;
     species = 'unknown';
     undoStack = [];
     hintUsed = !!stored?.hint_used;
@@ -345,50 +360,187 @@ function updateProgress(){
   $('back').disabled=saving||index===0;
 }
 function updateControls(){
-  document.querySelectorAll('.species').forEach(el=>{el.classList.toggle('selected',el.dataset.species===species);el.setAttribute('aria-pressed',String(el.dataset.species===species));});
+  const edited = [...selection];
+  const family = edited.length ? boxes[edited[0]].species : species;
+  const commonFamily = edited.every(index => boxes[index].species === family) ? family : null;
+  document.querySelectorAll('.species').forEach(el=>{
+    const matching = el.dataset.species === commonFamily;
+    el.classList.toggle('selected', matching);
+    el.setAttribute('aria-pressed', String(matching));
+    el.disabled = saving || (selecting && !edited.length);
+  });
   $('box-count').textContent=boxes.length===1?(lang==='da'?'1 firkant':'1 box'):t('boxCount',{n:boxes.length});$('undo').disabled=saving||!undoStack.length;
-  $('delete-box').disabled=saving||selected<0;$('pan-tool').setAttribute('aria-pressed',String(pan));
+  $('delete-box').disabled = saving || !edited.length;
+  $('delete-box').textContent = t(edited.length > 1 ? 'deleteBoxes' : 'remove');
+  $('pan-tool').setAttribute('aria-pressed',String(pan));
   for(const id of ['save-next','no-animal','unsure','skip','finish','back'])$(id).disabled=saving||!current;
   if(session)$('back').disabled=saving||!current||index===0;
   $('hint').hidden = !Array.isArray(current?.reference_points);
   $('full-photo').hidden = !current?.overview_file;
+  const enabled = realExplore() && !!current && mode === 'boxes';
+  const targets = editableBoxIndices();
+  updateSelectionControls(enabled, targets);
   window.ArcticSpecies?.render({
-    enabled: realExplore() && !!current && mode === 'boxes',
-    boxes, selected, lang, caseId: current?.id, saving,
+    enabled, boxes, targets, lang, caseId: current?.id, saving,
     started: Object.values(observations).filter(row => row.status === 'seen' || row.boxes?.length).length,
     onChange: changeSpeciesDetail,
     onAdditionalChange: changeAdditionalSighting,
   });
 }
-function historyPush(){undoStack.push({boxes:clone(boxes),selected,species});if(undoStack.length>60)undoStack.shift();}
-function undo(){if(!undoStack.length||saving)return;const old=undoStack.pop();boxes=old.boxes;selected=old.selected;species=old.species;changed();}
-function deleteBox(){if(selected<0||saving)return;historyPush();boxes.splice(selected,1);selected=-1;changed();}
+
+function boxLabel(box, includeAge = false) {
+  const name = window.ArcticSpecies?.label(box.species_detail, lang) || t(box.species);
+  const age = ageLabels[box.age_class];
+  return name + (includeAge && age && box.age_class !== 'unknown' ? ' · ' + t(age) : '');
+}
+
+function editableBoxIndices() {
+  return selection.size || selecting || !boxes.length ? [...selection] : [boxes.length - 1];
+}
+
+function updateSelectionControls(enabled, targets) {
+  const canSelect = enabled && boxes.length > 0;
+  const button = $('select-boxes');
+  button.hidden = !canSelect;
+  button.disabled = saving;
+  button.textContent = t('boxSelect');
+  button.setAttribute('aria-pressed', String(selecting));
+  $('box-select-tip').hidden = !canSelect || !selecting;
+  $('box-select-tip').textContent = t('boxSelectTip');
+  $('selected-box-count').hidden = !canSelect || !selection.size;
+  $('selected-box-count').textContent = selection.size
+    ? t(selection.size === 1 ? 'boxSelected' : 'boxesSelected', {count: selection.size}) : '';
+  $('box-selection-list-panel').hidden = !canSelect;
+  $('box-age-panel').hidden = !canSelect || !targets.length;
+  if (!canSelect) return;
+
+  const list = $('box-selection-list');
+  if (list.children.length !== boxes.length) {
+    list.replaceChildren(...boxes.map((_, index) => {
+      const row = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.addEventListener('change', () => toggleBoxSelection(index));
+      row.append(checkbox, document.createElement('span'));
+      return row;
+    }));
+  }
+  for (const [index, row] of Array.from(list.children).entries()) {
+    const [checkbox, label] = row.children;
+    checkbox.checked = selection.has(index);
+    checkbox.disabled = saving;
+    label.textContent = t('boxLabel', {number: index + 1, label: boxLabel(boxes[index], true)});
+  }
+  if (!targets.length) return;
+  const ages = new Set(targets.map(index => boxes[index].age_class || 'unknown'));
+  const select = $('box-age-choice');
+  select.disabled = saving;
+  $('box-age-mixed').hidden = ages.size === 1;
+  select.value = ages.size === 1 ? ages.values().next().value : 'mixed';
+  $('box-age-target').textContent = targets.length === 1
+    ? t('ageBox', {number: targets[0] + 1}) : t('ageBoxes', {count: targets.length});
+}
+
+function setBoxSelection(indices) {
+  selection = new Set(indices);
+  if (selection.size === 1) species = boxes[selection.values().next().value].species;
+}
+
+function toggleBoxSelection(index) {
+  if (saving || drag || !boxes[index]) return;
+  const next = new Set(selection);
+  if (next.has(index)) next.delete(index);
+  else next.add(index);
+  setBoxSelection(next);
+  updateControls();
+  draw();
+}
+
+function toggleSelectMode() {
+  if (!current || saving || drag || !boxes.length) return;
+  selecting = !selecting;
+  if (selecting) pan = false;
+  updateMode();
+  updateControls();
+  draw();
+}
+
+function historySnapshot() {
+  return {boxes: clone(boxes), indices: [...selection], species};
+}
+
+function historyPush(snapshot = historySnapshot()) {
+  undoStack.push(snapshot);
+  if (undoStack.length > 60) undoStack.shift();
+}
+
+function undo() {
+  if (!undoStack.length || saving || drag) return;
+  const previous = undoStack.pop();
+  boxes = previous.boxes;
+  selection = new Set(previous.indices);
+  species = previous.species;
+  changed();
+}
+
+function deleteBox() {
+  if (!selection.size || saving || drag) return;
+  historyPush();
+  boxes = boxes.filter((_, index) => !selection.has(index));
+  selection.clear();
+  if (!boxes.length && selecting) {
+    selecting = false;
+    updateMode();
+  }
+  changed();
+}
+
 function chooseSpecies(family) {
-  species = family;
-  if (selected < 0 || boxes[selected].species === family) {
+  if (saving || drag || (selecting && !selection.size)) return;
+  const targets = [...selection].filter(index => boxes[index].species !== family);
+  if (!targets.length) {
+    species = family;
     updateControls();
     return;
   }
   historyPush();
-  boxes[selected].species = family;
-  delete boxes[selected].species_detail;
+  species = family;
+  for (const index of targets) {
+    boxes[index].species = family;
+    delete boxes[index].species_detail;
+  }
   changed();
 }
 
-function changeSpeciesDetail(index, detail, family) {
-  if (!realExplore() || saving || !boxes[index]) return;
+function changeSpeciesDetail(indices, detail, family) {
+  if (!realExplore() || saving || drag) return;
+  const targets = indices.map(index => boxes[index]).filter(box => box &&
+    ((box.species_detail || '') !== detail || (family && box.species !== family)));
+  if (!targets.length) return;
   historyPush();
-  if (family) {
-    boxes[index].species = family;
-    if (selected === index) species = family;
+  if (family && selection.size) species = family;
+  for (const box of targets) {
+    if (family) box.species = family;
+    if (detail) box.species_detail = detail;
+    else delete box.species_detail;
   }
-  if (detail) boxes[index].species_detail = detail;
-  else delete boxes[index].species_detail;
+  changed();
+}
+
+function changeAgeClass(age) {
+  if (!realExplore() || saving || drag || !Object.hasOwn(ageLabels, age)) return;
+  const indices = editableBoxIndices();
+  const targets = indices.filter(index => (boxes[index].age_class || 'unknown') !== age);
+  if (!targets.length) return;
+  historyPush();
+  for (const index of targets) {
+    boxes[index].age_class = age;
+  }
   changed();
 }
 
 function changeAdditionalSighting(index, marked) {
-  if (!realExplore() || saving || !boxes[index]) return;
+  if (!realExplore() || saving || drag || !boxes[index]) return;
   historyPush();
   if (marked) boxes[index].possible_additional_sighting = true;
   else delete boxes[index].possible_additional_sighting;
@@ -425,26 +577,45 @@ function zoom(factor,sx=canvasW/2,sy=canvasH/2){
 }
 function point(event){const r=canvas.getBoundingClientRect();return {sx:event.clientX-r.left,sy:event.clientY-r.top};}
 function imagePoint(p){return {x:(p.sx-ox)/scale,y:(p.sy-oy)/scale};}
-function boxDraw(context,box,i,transform,active=false){
+function boxDraw(context,box,i,transform,active=false,handles=false){
   const [x1,y1,x2,y2]=box.xyxy;const {s,x,y}=transform;
   const a=x+x1*s,b=y+y1*s,w=(x2-x1)*s,h=(y2-y1)*s;
   context.strokeStyle=colors[box.species];context.fillStyle=colors[box.species]+'12';context.lineWidth=active?3:2;
   context.fillRect(a,b,w,h);context.strokeRect(a,b,w,h);
   context.font='bold 12px Trebuchet MS,Arial';
-  const detail = window.ArcticSpecies?.label(box.species_detail, lang);
-  const label = (i + 1) + ' · ' + (detail || t(box.species)) + (box.possible_additional_sighting ? ' +?' : '');
+  const label = (i + 1) + ' · ' + boxLabel(box, true) + (box.possible_additional_sighting ? ' +?' : '');
   const textW=context.measureText(label).width+12;
   const top=Math.max(2,b-24);context.fillStyle=colors[box.species];context.fillRect(a,top,textW,22);
   context.fillStyle='#123744';context.fillText(label,a+6,top+15);
-  if(active){for(const [cx,cy] of [[a,b],[a+w,b],[a+w,b+h],[a,b+h]]){context.fillStyle='#123744';context.fillRect(cx-4,cy-4,8,8);context.strokeStyle=colors[box.species];context.strokeRect(cx-4,cy-4,8,8);}}
+  if (active && !handles) {
+    context.strokeStyle = '#fff';
+    context.lineWidth = 1.5;
+    context.setLineDash([4, 4]);
+    context.strokeRect(a, b, w, h);
+    context.setLineDash([]);
+  }
+  if(handles){for(const [cx,cy] of [[a,b],[a+w,b],[a+w,b+h],[a,b+h]]){context.fillStyle='#123744';context.fillRect(cx-4,cy-4,8,8);context.strokeStyle=colors[box.species];context.strokeRect(cx-4,cy-4,8,8);}}
 }
 function draw(){
   ctx.clearRect(0,0,canvasW,canvasH);ctx.fillStyle='#102f3e';ctx.fillRect(0,0,canvasW,canvasH);
   if(!image||!current)return;
   ctx.imageSmoothingEnabled=false;ctx.drawImage(image,ox,oy,current.width*scale,current.height*scale);
   ctx.save();ctx.beginPath();ctx.rect(ox,oy,current.width*scale,current.height*scale);ctx.clip();
-  if(mode==='boxes')boxes.forEach((b,i)=>boxDraw(ctx,b,i,{s:scale,x:ox,y:oy},i===selected));
+  if(mode==='boxes')boxes.forEach((b,i)=>boxDraw(ctx,b,i,{s:scale,x:ox,y:oy},selection.has(i),
+    selection.size === 1 && selection.has(i) && !selecting));
   if(drag?.type==='new'&&drag.ghost)boxDraw(ctx,{xyxy:drag.ghost,species},boxes.length,{s:scale,x:ox,y:oy},false);
+  if (drag?.type === 'marquee' && drag.ghost) {
+    const [left, top, right, bottom] = drag.ghost;
+    const x = ox + left * scale, y = oy + top * scale;
+    const width = (right - left) * scale, height = (bottom - top) * scale;
+    ctx.fillStyle = '#b5f5dc44';
+    ctx.strokeStyle = '#b5f5dc';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.fillRect(x, y, width, height);
+    ctx.strokeRect(x, y, width, height);
+    ctx.setLineDash([]);
+  }
   if(hintVisible){ctx.strokeStyle='#f9cf76';ctx.lineWidth=3;ctx.setLineDash([6,5]);for(const p of hintPoints){ctx.beginPath();ctx.arc(ox+p.x*scale,oy+p.y*scale,Math.max(18,14*scale),0,Math.PI*2);ctx.stroke();}ctx.setLineDash([]);}
   ctx.restore();
   $('view-label').textContent=t(scale<minScale()*1.1?'wholePatch':'closeUp');
@@ -456,29 +627,58 @@ function draw(){
     (Math.min(current.width,(canvasW-ox)/scale)-Math.max(0,-ox/scale))*ms,
     (Math.min(current.height,(canvasH-oy)/scale)-Math.max(0,-oy/scale))*ms);
 }
+function boxAt(p) {
+  for (let index = boxes.length - 1; index >= 0; index--) {
+    const [left, top, right, bottom] = boxes[index].xyxy;
+    if (p.x >= left && p.x <= right && p.y >= top && p.y <= bottom) return index;
+  }
+  return -1;
+}
+
 function hitBox(p){
   const tolerance=10/scale;
+  const selected = selection.size === 1 ? selection.values().next().value : -1;
   if(selected>=0){const b=boxes[selected].xyxy;const corners=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
     for(let i=0;i<4;i++)if(Math.abs(p.x-corners[i][0])<tolerance&&Math.abs(p.y-corners[i][1])<tolerance)return {type:'resize',i:selected,corner:i};}
-  for(let i=boxes.length-1;i>=0;i--){const b=boxes[i].xyxy;if(p.x>=b[0]&&p.x<=b[2]&&p.y>=b[1]&&p.y<=b[3])return {type:'move',i};}
-  return null;
+  const index = boxAt(p);
+  return index < 0 ? null : {type:'move', i:index};
 }
+function draggedRectangle(start, end) {
+  const [x1, x2] = [start.x, end.x].map(value => clamp(value, 0, current.width));
+  const [y1, y2] = [start.y, end.y].map(value => clamp(value, 0, current.height));
+  return [Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2)];
+}
+
 canvas.addEventListener('pointerdown',event=>{
-  if(!current||saving||event.button>0)return;
+  if(!current||saving||drag||event.isPrimary===false||event.button>0)return;
   event.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(event.pointerId);
-  const p=point(event),ip=imagePoint(p);
-  if(pan||space||mode==='spot'){drag={type:'pan',start:p,ox,oy};$('canvas-holder').classList.add('dragging');return;}
-  const hit=hitBox(ip);
-  if(hit){selected=hit.i;species=boxes[selected].species;drag={...hit,start:ip,before:clone(boxes),original:boxes[selected].xyxy.slice(),moved:false};}
-  else if(ip.x>=0&&ip.x<=current.width&&ip.y>=0&&ip.y<=current.height){selected=-1;drag={type:'new',start:ip,ghost:null};}
-  else{selected=-1;drag=null;}
+  const pointerId = event.pointerId;
+  const p = point(event), ip = imagePoint(p);
+  if(pan||space||mode==='spot'){
+    drag = {type:'pan', pointerId, start:p, ox, oy};
+    $('canvas-holder').classList.add('dragging');
+    return;
+  }
+  const additive = event.ctrlKey || event.metaKey;
+  if (realExplore() && (selecting || additive)) {
+    drag = {type:'marquee', pointerId, start:ip, startScreen:p, additive, ghost:null};
+    return;
+  }
+  const hit = hitBox(ip);
+  const beforeSelection = {indices:[...selection], species};
+  setBoxSelection(hit ? [hit.i] : []);
+  if (hit) {
+    drag = {...hit, pointerId, start:ip, beforeSelection, before:historySnapshot(), original:boxes[hit.i].xyxy.slice(), moved:false};
+  } else if (ip.x >= 0 && ip.x <= current.width && ip.y >= 0 && ip.y <= current.height) {
+    drag = {type:'new', pointerId, start:ip, beforeSelection, ghost:null};
+  }
   updateControls();draw();
 });
 canvas.addEventListener('pointermove',event=>{
-  if(!drag||!current)return;event.preventDefault();const p=point(event),ip=imagePoint(p);
+  if(!drag||!current||drag.pointerId!==event.pointerId)return;event.preventDefault();const p=point(event),ip=imagePoint(p);
   if(drag.type==='pan'){ox=drag.ox+p.sx-drag.start.sx;oy=drag.oy+p.sy-drag.start.sy;constrain();draw();return;}
   const x=clamp(ip.x,0,current.width),y=clamp(ip.y,0,current.height);
-  if(drag.type==='new')drag.ghost=[Math.min(drag.start.x,x),Math.min(drag.start.y,y),Math.max(drag.start.x,x),Math.max(drag.start.y,y)];
+  if(drag.type==='new'||drag.type==='marquee')drag.ghost=draggedRectangle(drag.start,ip);
   else{
     const a=drag.original;let b;
     if(drag.type==='move'){
@@ -493,20 +693,56 @@ canvas.addEventListener('pointermove',event=>{
   }
   draw();
 });
+
+function endMarquee(gesture, p) {
+  if (Math.hypot(p.sx - gesture.startScreen.sx, p.sy - gesture.startScreen.sy) < 4) {
+    const hit = boxAt(imagePoint(p));
+    if (hit >= 0) toggleBoxSelection(hit);
+    else if (!gesture.additive) setBoxSelection([]);
+    return;
+  }
+  const [left, top, right, bottom] = draggedRectangle(gesture.start, imagePoint(p));
+  const next = new Set(gesture.additive ? selection : []);
+  for (const [index, box] of boxes.entries()) {
+    const [x1, y1, x2, y2] = box.xyxy;
+    const x = (x1 + x2) / 2, y = (y1 + y2) / 2;
+    if (x >= left && x <= right && y >= top && y <= bottom) next.add(index);
+  }
+  setBoxSelection(next);
+}
+
 function endPointer(event,cancelled=false){
-  if(!drag)return;const d=drag;drag=null;$('canvas-holder').classList.remove('dragging');
-  if(d.type==='new'&&!cancelled&&d.ghost&&d.ghost[2]-d.ghost[0]>=2&&d.ghost[3]-d.ghost[1]>=2){historyPush();boxes.push({xyxy:d.ghost,species});selected=-1;changed();}
-  else if((d.type==='move'||d.type==='resize')&&d.moved){
-    if(cancelled)boxes=d.before;else{undoStack.push({boxes:d.before,selected:d.i,species});changed();}
+  if(!drag||drag.pointerId!==event.pointerId)return;const d=drag;drag=null;$('canvas-holder').classList.remove('dragging');
+  if (cancelled) {
+    if (d.beforeSelection) {
+      selection = new Set(d.beforeSelection.indices);
+      species = d.beforeSelection.species;
+    }
+    if (d.moved) boxes = d.before.boxes;
+  } else if (d.type === 'marquee') endMarquee(d, point(event));
+  else if(d.type==='new'&&d.ghost&&d.ghost[2]-d.ghost[0]>=2&&d.ghost[3]-d.ghost[1]>=2){
+    historyPush();
+    const box = {xyxy:d.ghost, species};
+    if (realExplore()) box.age_class = 'unknown';
+    boxes.push(box);
+    selection.clear();
+    changed();
+  }
+  else if(d.moved){
+    historyPush(d.before);
+    changed();
   }
   updateControls();draw();
 }
 canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));
+canvas.addEventListener('lostpointercapture',e=>endPointer(e,true));
+canvas.addEventListener('contextmenu',event=>{if(realExplore()&&event.ctrlKey)event.preventDefault();});
 canvas.addEventListener('wheel',e=>{if(!current)return;e.preventDefault();const p=point(e);zoom(Math.exp(-clamp(e.deltaY,-120,120)*.003),p.sx,p.sy);},{passive:false});
 document.addEventListener('keydown',e=>{
   if($('workspace').hidden||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-  if(e.code==='Space'){e.preventDefault();space=true;updateMode();}
+  if(e.code==='Space'&&!/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)){e.preventDefault();space=true;updateMode();}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+  else if(e.key==='Escape'&&selecting&&!drag){setBoxSelection([]);updateControls();draw();}
   else if(e.key==='Delete'||e.key==='Backspace'){if(e.target===canvas){e.preventDefault();deleteBox();}}
   else if(e.key==='+'||e.key==='=')zoom(1.3);else if(e.key==='-')zoom(1/1.3);
 });
@@ -621,10 +857,10 @@ $('start').onclick = async () => {
 };
 $('resume').onclick=()=>startSession(true);
 $('reviewer-code').oninput = () => { if (pack) updateResume(); };
-$('download-observations').onclick = () => {
+function observationExport() {
+  if (!realExplore()) return null;
   const responses = Object.values(readObservations());
-  if (!responses.length) return;
-  const data = {
+  return {
     schema_version: 1,
     protocol: 'arctic-detectives-explore-observations-v1',
     pack_id: pack.pack_id,
@@ -632,13 +868,7 @@ $('download-observations').onclick = () => {
     unreviewed_observations: true,
     responses,
   };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'arctic-explore-observations-' + pack.pack_id.slice(0, 8) + '.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+}
 $('download-results').onclick = () => {
   const completed = $('welcome').hidden ? session : savedSession();
   if (!block || !completed?.reviewer || !Object.keys(completed.responses).length) return;
@@ -670,8 +900,17 @@ $('help').onclick=()=>$('info-dialog').showModal();
 document.querySelectorAll('.close-dialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('.species').forEach(b=>b.onclick=()=>chooseSpecies(b.dataset.species));
 $('undo').onclick=undo;$('delete-box').onclick=deleteBox;
+$('select-boxes').onclick=toggleSelectMode;
+$('box-age-choice').onchange=event=>changeAgeClass(event.target.value);
 $('zoom-in').onclick=()=>zoom(1.35);$('zoom-out').onclick=()=>zoom(1/1.35);$('reset-view').onclick=resetView;
-$('pan-tool').onclick=()=>{pan=!pan;updateMode();updateControls();};
+$('pan-tool').onclick=()=>{
+  if (drag || saving) return;
+  pan = !pan;
+  if (pan) selecting = false;
+  updateMode();
+  updateControls();
+  draw();
+};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('canvas-holder').requestFullscreen();}catch{toast('Use your browser’s fullscreen control.');}};
 $('save-next').onclick=()=>commit('seen');$('no-animal').onclick=()=>commit('no_animal');$('unsure').onclick=()=>commit('unsure');$('skip').onclick=()=>commit('skipped');
 $('back').onclick=previous;$('finish').onclick=takeBreak;$('hint').onclick=getHint;$('full-photo').onclick=showOverview;

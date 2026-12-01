@@ -1,0 +1,33 @@
+.teacher-export-dialog {
+  width: min(32rem, calc(100% - 2rem));
+}
+
+.teacher-export-dialog label {
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 700;
+}
+
+.teacher-export-dialog input {
+  display: block;
+  width: 100%;
+  min-height: 2.8rem;
+  margin-bottom: .65rem;
+  padding: .4rem .65rem;
+  border: 1px solid #8facab;
+  border-radius: .45rem;
+}
+
+.teacher-export-dialog .teacher-export-scope {
+  margin: .6rem 0 1rem;
+  color: #42676b;
+}
+
+.teacher-export-feedback {
+  margin: .45rem 0 0;
+  color: #9b382b;
+}
+
+.teacher-export-dialog [hidden] {
+  display: none;
+}
