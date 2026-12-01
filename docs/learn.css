@@ -54,7 +54,7 @@ p { margin: .6rem 0; color: var(--text); }
 .institute small, .site-links > * { display: block; }
 .site-links { font-size: .86rem; }
 .dfo-attribution { margin-bottom: .35rem; }
-.dfo-attribution img { display: block; width: min(9rem, 100%); height: auto; margin-bottom: .35rem; }
+.dfo-attribution img { display: block; width: min(6rem, 100%); height: auto; margin-bottom: .35rem; }
 .dfo-line { color: var(--text); }
 .practice-main h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .practice-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
