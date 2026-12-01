@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "batch_size": 10,
+  "title": "Arctic Detectives | Explore",
+  "cases": [
+    {
+      "id": "photo-0bb10572f0d00cbbfd3f3c8f",
+      "crop_file": "assets/crop-0bb10572f0d00cbbfd3f3c8f.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-144dd45c2819ede0d0fa74ed",
+      "crop_file": "assets/crop-144dd45c2819ede0d0fa74ed.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-16d1b993aea649cc082de4f8",
+      "crop_file": "../field-round/assets/arctic-pack/crop-16d1b993aea649cc082de4f8.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-222bb29b4d0e4bc04dee95df",
+      "crop_file": "../field-round/assets/arctic-pack/crop-222bb29b4d0e4bc04dee95df.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-248605d3638f52a6798bb546",
+      "crop_file": "../field-round/assets/arctic-pack/crop-248605d3638f52a6798bb546.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-2d6d0a3086b2950a4289682e",
+      "crop_file": "assets/crop-2d6d0a3086b2950a4289682e.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-2ec18b4e4bc2cea40ef42320",
+      "crop_file": "assets/crop-2ec18b4e4bc2cea40ef42320.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-3e60a65b827395bec44a1623",
+      "crop_file": "assets/crop-3e60a65b827395bec44a1623.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-45634b5d2aeccf975cc64c4b",
+      "crop_file": "assets/crop-45634b5d2aeccf975cc64c4b.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-4cec9073c6b36e3d2cfc0669",
+      "crop_file": "assets/crop-4cec9073c6b36e3d2cfc0669.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-52f6ebe51e40909d0b9f5167",
+      "crop_file": "assets/crop-52f6ebe51e40909d0b9f5167.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-5332b0fee0f483954853a90f",
+      "crop_file": "assets/crop-5332b0fee0f483954853a90f.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-5ca57a094797bb249c470654",
+      "crop_file": "assets/crop-5ca57a094797bb249c470654.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-67a9f3246e12595af1f3ff9f",
+      "crop_file": "../field-round/assets/arctic-pack/crop-67a9f3246e12595af1f3ff9f.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-67ce8fa1f76fea47a724646c",
+      "crop_file": "../field-round/assets/arctic-pack/crop-67ce8fa1f76fea47a724646c.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-6a3d0c63dfd38a303086a35d",
+      "crop_file": "../field-round/assets/arctic-pack/crop-6a3d0c63dfd38a303086a35d.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-6b78dbae54cd697570f7a90e",
+      "crop_file": "assets/crop-6b78dbae54cd697570f7a90e.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-6d2433e761cdb822b70b395b",
+      "crop_file": "assets/crop-6d2433e761cdb822b70b395b.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-7ecad87794a76ef58fefaa62",
+      "crop_file": "assets/crop-7ecad87794a76ef58fefaa62.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-800510f2801b7a2efdc16c6a",
+      "crop_file": "assets/crop-800510f2801b7a2efdc16c6a.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-815082d87ccc7bbd6d1d89a2",
+      "crop_file": "assets/crop-815082d87ccc7bbd6d1d89a2.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-8416a18657e20db1fa6b1b05",
+      "crop_file": "../field-round/assets/arctic-pack/crop-8416a18657e20db1fa6b1b05.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-8b65558b15a452f09648804b",
+      "crop_file": "assets/crop-8b65558b15a452f09648804b.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-93b9453b12d10e01783dd635",
+      "crop_file": "assets/crop-93b9453b12d10e01783dd635.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-979b7d9eef2a9ef3e73ccc16",
+      "crop_file": "assets/crop-979b7d9eef2a9ef3e73ccc16.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-995baeec993300fe094c83fb",
+      "crop_file": "../field-round/assets/arctic-pack/crop-995baeec993300fe094c83fb.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-99e86beb5dfa5b8c73ba7f2d",
+      "crop_file": "assets/crop-99e86beb5dfa5b8c73ba7f2d.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-a047c53d88210f4fb2291b64",
+      "crop_file": "assets/crop-a047c53d88210f4fb2291b64.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-a61ff855e584edf4a1c2e57c",
+      "crop_file": "../field-round/assets/arctic-pack/crop-a61ff855e584edf4a1c2e57c.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-b0c7976c6141241c058569d2",
+      "crop_file": "assets/crop-b0c7976c6141241c058569d2.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-b53a13f5247b8854efcc9350",
+      "crop_file": "../field-round/assets/arctic-pack/crop-b53a13f5247b8854efcc9350.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-b5d5b6a68339d4898819441b",
+      "crop_file": "../field-round/assets/arctic-pack/crop-b5d5b6a68339d4898819441b.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-bb90d85beee8fa7abed13d04",
+      "crop_file": "../field-round/assets/arctic-pack/crop-bb90d85beee8fa7abed13d04.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-cb3df3bff8723390e0af5b34",
+      "crop_file": "../field-round/assets/arctic-pack/crop-cb3df3bff8723390e0af5b34.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-d626666a21448417f9721c32",
+      "crop_file": "../field-round/assets/arctic-pack/crop-d626666a21448417f9721c32.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-e1b1aca82b44acaea5492b2e",
+      "crop_file": "../field-round/assets/arctic-pack/crop-e1b1aca82b44acaea5492b2e.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-e91b7a519380b048882ee931",
+      "crop_file": "assets/crop-e91b7a519380b048882ee931.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-ecb0f41a2737d742452aba4a",
+      "crop_file": "assets/crop-ecb0f41a2737d742452aba4a.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-ee9c6843e7b69433eec4f738",
+      "crop_file": "assets/crop-ee9c6843e7b69433eec4f738.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    },
+    {
+      "id": "photo-fe85e56c46e946325a229a18",
+      "crop_file": "../field-round/assets/arctic-pack/crop-fe85e56c46e946325a229a18.png",
+      "width": 512,
+      "height": 512,
+      "focus": [
+        256.0,
+        256.0
+      ],
+      "view_size": 512
+    }
+  ],
+  "pack_id": "631f06820f075a1cdb0b956e6b2a6ee4"
+}

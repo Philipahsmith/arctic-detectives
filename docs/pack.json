@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "demo": true,
+  "title": "Arctic Detectives — practice drawings",
+  "cases": [
+    {
+      "id": "picture-001",
+      "crop_file": "assets/arctic-pack/crop-4f32da2a3475daf3028c2875.png",
+      "overview_file": "assets/arctic-pack/overview-2a9e585e7c4e48bb90004b8e.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.9305884402188,
+        255.5499217797041
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        263,
+        140,
+        775,
+        652
+      ],
+      "reference_points": [
+        {
+          "x": 272,
+          "y": 260
+        },
+        {
+          "x": 329,
+          "y": 297
+        }
+      ]
+    },
+    {
+      "id": "picture-002",
+      "crop_file": "assets/arctic-pack/crop-8a165eb9c7933e2f09b8800a.png",
+      "overview_file": "assets/arctic-pack/overview-6c1043140e2c1da6751b98af.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        256.2033875550468,
+        255.77434227774177
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        267,
+        153,
+        779,
+        665
+      ],
+      "reference_points": [
+        {
+          "x": 268,
+          "y": 247
+        }
+      ]
+    },
+    {
+      "id": "picture-003",
+      "crop_file": "assets/arctic-pack/crop-eb03365095fd8910c96968af.png",
+      "overview_file": "assets/arctic-pack/overview-5793bc40b7093b0ac0e0f3db.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.8688350400737,
+        256.327047385158
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        266,
+        141,
+        778,
+        653
+      ],
+      "reference_points": [
+        {
+          "x": 269,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "id": "picture-004",
+      "crop_file": "assets/arctic-pack/crop-f3bd30d4691461d9f6f1175f.png",
+      "overview_file": "assets/arctic-pack/overview-860f82ddbafe4be1a70567a1.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        300.7230017669508,
+        276.97586417403363
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        588,
+        288,
+        1100,
+        800
+      ],
+      "reference_points": []
+    },
+    {
+      "id": "picture-005",
+      "crop_file": "assets/arctic-pack/crop-b6781a4b57d02babd68233a1.png",
+      "overview_file": "assets/arctic-pack/overview-3b691fc17d381b4bbd4ac72c.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.5520779908519,
+        255.6965596355252
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        284,
+        131,
+        796,
+        643
+      ],
+      "reference_points": [
+        {
+          "x": 251,
+          "y": 269
+        },
+        {
+          "x": 308,
+          "y": 306
+        }
+      ]
+    },
+    {
+      "id": "picture-006",
+      "crop_file": "assets/arctic-pack/crop-d9d0bcff4c0d7c46ebdf1262.png",
+      "overview_file": "assets/arctic-pack/overview-5793bc40b7093b0ac0e0f3db.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        403.4956688427558,
+        292.50401304909576
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        588,
+        288,
+        1100,
+        800
+      ],
+      "reference_points": []
+    },
+    {
+      "id": "picture-007",
+      "crop_file": "assets/arctic-pack/crop-9dd1ccd812c56cd6bc5aa478.png",
+      "overview_file": "assets/arctic-pack/overview-6af8cfbce670d6b09a4c7ef2.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        256.1729708630005,
+        255.83452899826125
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        277,
+        140,
+        789,
+        652
+      ],
+      "reference_points": [
+        {
+          "x": 258,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "picture-008",
+      "crop_file": "assets/arctic-pack/crop-bd4e60d1f5f2d4eb002d18c7.png",
+      "overview_file": "assets/arctic-pack/overview-acf54f10ee5684c70082f778.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        256.3615447821271,
+        255.56554562592476
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        281,
+        125,
+        793,
+        637
+      ],
+      "reference_points": [
+        {
+          "x": 254,
+          "y": 275
+        },
+        {
+          "x": 311,
+          "y": 312
+        }
+      ]
+    },
+    {
+      "id": "picture-009",
+      "crop_file": "assets/arctic-pack/crop-84f473ab6c93cc2523f9b233.png",
+      "overview_file": "assets/arctic-pack/overview-dd96b8e9e3834bd1383d8faf.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.75200628646553,
+        256.1913765747647
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        294,
+        140,
+        806,
+        652
+      ],
+      "reference_points": [
+        {
+          "x": 241,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "picture-010",
+      "crop_file": "assets/arctic-pack/crop-fd77ddf514326e9ca4c9fffd.png",
+      "overview_file": "assets/arctic-pack/overview-860f82ddbafe4be1a70567a1.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.8171566907049,
+        256.45601313976937
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        303,
+        147,
+        815,
+        659
+      ],
+      "reference_points": [
+        {
+          "x": 232,
+          "y": 253
+        }
+      ]
+    },
+    {
+      "id": "picture-011",
+      "crop_file": "assets/arctic-pack/crop-a7fd31b436778dbda55f1b2f.png",
+      "overview_file": "assets/arctic-pack/overview-dd96b8e9e3834bd1383d8faf.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        338.18160453574035,
+        20.61114988688205
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        588,
+        0,
+        1100,
+        512
+      ],
+      "reference_points": []
+    },
+    {
+      "id": "picture-012",
+      "crop_file": "assets/arctic-pack/crop-9b185e0e55fa5f38c19103a5.png",
+      "overview_file": "assets/arctic-pack/overview-ed828b274bbbd54d97d68c30.jpg",
+      "width": 512,
+      "height": 512,
+      "view_size": 160,
+      "focus": [
+        255.5956912365549,
+        255.73738266604386
+      ],
+      "source_width": 1100,
+      "source_height": 800,
+      "bounds_native": [
+        304,
+        119,
+        816,
+        631
+      ],
+      "reference_points": [
+        {
+          "x": 231,
+          "y": 281
+        }
+      ]
+    }
+  ],
+  "pack_id": "6f683ea70028eb2cd321823d253cc04f"
+}

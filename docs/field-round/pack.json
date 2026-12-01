@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "protocol": "arctic-detectives-pilot-v1",
+  "demo": false,
+  "title": "Arctic Detectives pilot",
+  "cases": [
+    {
+      "id": "picture-001",
+      "crop_file": "assets/arctic-pack/crop-16d1b993aea649cc082de4f8.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-002",
+      "crop_file": "assets/arctic-pack/crop-6a3d0c63dfd38a303086a35d.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-003",
+      "crop_file": "assets/arctic-pack/crop-fe85e56c46e946325a229a18.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-004",
+      "crop_file": "assets/arctic-pack/crop-995baeec993300fe094c83fb.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-005",
+      "crop_file": "assets/arctic-pack/crop-222bb29b4d0e4bc04dee95df.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-006",
+      "crop_file": "assets/arctic-pack/crop-b5d5b6a68339d4898819441b.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-007",
+      "crop_file": "assets/arctic-pack/crop-bb90d85beee8fa7abed13d04.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-008",
+      "crop_file": "assets/arctic-pack/crop-d626666a21448417f9721c32.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-009",
+      "crop_file": "assets/arctic-pack/crop-67a9f3246e12595af1f3ff9f.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-010",
+      "crop_file": "assets/arctic-pack/crop-67ce8fa1f76fea47a724646c.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-011",
+      "crop_file": "assets/arctic-pack/crop-248605d3638f52a6798bb546.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-012",
+      "crop_file": "assets/arctic-pack/crop-cb3df3bff8723390e0af5b34.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-013",
+      "crop_file": "assets/arctic-pack/crop-e1b1aca82b44acaea5492b2e.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-014",
+      "crop_file": "assets/arctic-pack/crop-b53a13f5247b8854efcc9350.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-015",
+      "crop_file": "assets/arctic-pack/crop-8416a18657e20db1fa6b1b05.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    },
+    {
+      "id": "picture-016",
+      "crop_file": "assets/arctic-pack/crop-a61ff855e584edf4a1c2e57c.png",
+      "width": 512,
+      "height": 512,
+      "view_size": 512,
+      "focus": [
+        256.0,
+        256.0
+      ]
+    }
+  ],
+  "assignments": {
+    "A": [
+      "picture-001",
+      "picture-002",
+      "picture-003",
+      "picture-004",
+      "picture-005",
+      "picture-006",
+      "picture-007",
+      "picture-008",
+      "picture-009",
+      "picture-010",
+      "picture-011",
+      "picture-012",
+      "picture-013",
+      "picture-014",
+      "picture-015",
+      "picture-016"
+    ],
+    "B": [
+      "picture-001",
+      "picture-002",
+      "picture-003",
+      "picture-004",
+      "picture-005",
+      "picture-006",
+      "picture-007",
+      "picture-008",
+      "picture-009",
+      "picture-010",
+      "picture-011",
+      "picture-012",
+      "picture-013",
+      "picture-014",
+      "picture-015",
+      "picture-016"
+    ],
+    "C": [
+      "picture-001",
+      "picture-002",
+      "picture-003",
+      "picture-004",
+      "picture-005",
+      "picture-006",
+      "picture-007",
+      "picture-008",
+      "picture-009",
+      "picture-010",
+      "picture-011",
+      "picture-012",
+      "picture-013",
+      "picture-014",
+      "picture-015",
+      "picture-016"
+    ]
+  },
+  "pack_id": "9d5ef5d042c22e998d6981ec4a0ca1e3"
+}
