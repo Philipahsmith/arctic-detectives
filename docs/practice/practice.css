@@ -1,0 +1,132 @@
+.practice-main .practice-grid {
+  grid-template-columns: minmax(0, 1.85fr) minmax(16.5rem, 1fr);
+  grid-template-areas: "picture controls";
+}
+
+.practice-main .practice-card {
+  grid-area: controls;
+}
+
+.practice-picture {
+  grid-area: picture;
+  min-width: 0;
+}
+
+.practice-viewport {
+  max-height: 74vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 1rem;
+  background: #193947;
+  scrollbar-color: #82b7b6 #193947;
+}
+
+.practice-stage.artwork {
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 0;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.practice-stage #art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.practice-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.practice-stage .practice-sprite {
+  position: absolute;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(var(--sprite-angle));
+}
+
+.practice-classes,
+.practice-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.practice-classes button,
+.practice-zoom button {
+  min-height: 2.65rem;
+}
+
+.practice-classes button[aria-pressed="true"] {
+  border-color: #0e595c;
+  background: #0e595c;
+  color: white;
+}
+
+.practice-zoom {
+  align-items: center;
+  margin-top: .6rem;
+}
+
+.practice-zoom output {
+  margin-left: .2rem;
+  font-size: .94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-stage .hit-marker {
+  width: clamp(1.25rem, 4vw, 1.7rem);
+  height: clamp(1.25rem, 4vw, 1.7rem);
+  border-width: 1px;
+}
+
+.practice-stage .hit-marker.clue {
+  width: clamp(1.8rem, 7vw, 3.4rem);
+  height: clamp(1.8rem, 7vw, 3.4rem);
+  border-width: 2px;
+}
+
+.practice-stage .practice-aim {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #183a4e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practice-sprite.practice-bob {
+    animation: practice-bob .55s ease-out;
+  }
+
+  @keyframes practice-bob {
+    0%, 100% {
+      transform: translate(-50%, -50%) rotate(var(--sprite-angle));
+    }
+    48% {
+      transform: translate(-50%, -68%) rotate(var(--sprite-angle));
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-main .practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "picture";
+  }
+
+  .practice-main .practice-card {
+    padding: .85rem;
+  }
+
+  .practice-viewport {
+    max-height: 65vh;
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f7f4">
+  <title>Øv dig · Arktisdetektiver</title>
+  <link rel="stylesheet" href="../learn.css">
+  <link rel="stylesheet" href="./practice.css">
+  <script src="./scenes.js" defer></script>
+  <script src="./practice.js" defer></script>
+</head>
+<body>
+  <header class="learn-header">
+    <a class="wordmark" id="brand" href="../">Arktisdetektiver</a>
+    <button class="language" type="button" id="language">English</button>
+  </header>
+  <main class="practice-main">
+    <div class="practice-head">
+      <h1 id="heading" tabindex="-1">Øv dig</h1>
+      <span class="practice-progress" id="progress"></span>
+    </div>
+    <p class="practice-error" id="error" role="alert" hidden></p>
+    <div class="practice-grid" id="exercise">
+      <section class="practice-card" aria-labelledby="task">
+        <h2 id="task"></h2>
+        <p id="guide"></p>
+        <p id="instruction"></p>
+        <div class="practice-classes" id="categories" role="group"></div>
+        <p class="target-count" id="count"></p>
+        <div class="practice-actions">
+          <button class="secondary" type="button" id="hint" aria-pressed="false">Vis hint</button>
+          <button class="secondary" type="button" id="check">Jeg kan ikke se nogen dyr</button>
+          <button class="primary" type="button" id="next">Næste billede</button>
+          <a class="primary" id="real" href="../explore/" hidden>Prøv rigtige flyfotos</a>
+        </div>
+        <p id="feedback" class="feedback" role="status"></p>
+      </section>
+      <div class="practice-picture">
+        <div class="practice-viewport" id="viewport">
+          <div class="artwork practice-stage" id="artwork" tabindex="0">
+            <img id="art" alt="" draggable="false">
+            <div class="practice-layer" id="sprites" aria-hidden="true"></div>
+            <div class="practice-layer" id="markers" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="practice-zoom" id="zoom-controls" role="group">
+          <button class="secondary" type="button" id="fit">Hele udsnittet</button>
+          <button class="secondary" type="button" id="zoom-out">−</button>
+          <button class="secondary" type="button" id="zoom-in">+</button>
+          <output id="zoom-level">100%</output>
+        </div>
+      </div>
+    </div>
+    <nav class="practice-bottom" id="navigation" aria-label="Øvebilleder">
+      <button class="secondary" type="button" id="previous">Forrige billede</button>
+      <a id="skip-practice" href="../explore/">Gå til rigtige flyfotos</a>
+    </nav>
+  </main>
+</body>
+</html>

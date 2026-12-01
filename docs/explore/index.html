@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arktisdetektiver · Arctic Detectives</title>
-  <link rel="stylesheet" href="../style.css"><script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./observations.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./tracks.css">
+  <link rel="stylesheet" href="./species.css">
+  <script src="./species.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
 <svg class="symbol-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -15,7 +20,7 @@
   <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header class="site-header">
-  <a class="brand" href="#" id="home-link"><span class="brand-icon"><svg><use href="#icon-whale"/></svg></span><span data-i18n="brand">Arktisdetektiver</span></a>
+  <a class="brand" href="../" id="home-link"><span class="brand-icon"><svg><use href="#icon-whale"/></svg></span><span data-i18n="brand">Arktisdetektiver</span></a>
   <div class="header-right"><span id="pack-badge" class="pill">…</span><button id="language" class="quiet small" aria-label="Change language">English</button><button id="help" class="round" title="Help">?</button></div>
 </header>
 <main>
@@ -26,21 +31,24 @@
       <p class="intro" data-i18n="intro">Flyv med over Arktis. Kig godt efter, og hjælp os med at finde dyr i billederne.</p>
       <div class="animal-row"><span><svg><use href="#icon-whale"/></svg><b data-i18n="whale">Hval</b></span><span><svg><use href="#icon-seal"/></svg><b data-i18n="seal">Sæl</b></span><span><svg><use href="#icon-walrus"/></svg><b data-i18n="walrus">Hvalros</b></span></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 640 480" role="img">
-        <defs><pattern id="waves" width="70" height="35" patternUnits="userSpaceOnUse"><path d="M8 24q14-9 28 0" fill="none" stroke="#9fe1d5" stroke-opacity=".16" stroke-width="2"/></pattern></defs>
-        <rect x="20" y="20" width="600" height="440" rx="40" fill="#153f50"/><rect x="20" y="20" width="600" height="440" rx="40" fill="url(#waves)"/>
-        <path d="M20 60q60-60 140-40l85 59-49 44-12 71-110 21-54-45z" fill="#e0f1e9"/><path d="m20 60 92 35 48-75m-48 75 84 28m-84-28-38 120" fill="none" stroke="#b5d7d0" stroke-width="3"/>
-        <path d="m509 361 50-12 37 22-20 52-61-6-25-29z" fill="#c7e8df"/>
-        <g transform="translate(280 180) rotate(-20)"><svg x="0" y="0" width="135" height="95" color="#8ed5c9"><use href="#icon-whale"/></svg></g>
-        <g fill="none" stroke="#f7cf78" stroke-width="3"><rect x="267" y="139" width="158" height="124" rx="5"/><path d="M267 157v-18h18m122 0h18v18m0 88v18h-18m-122 0h-18v-18" stroke-width="6"/></g>
-        <g transform="translate(155 320) rotate(14)"><svg width="65" height="45" color="#c4dfd8"><use href="#icon-seal"/></svg></g>
-        <circle cx="459" cy="105" r="30" fill="#f4c977"/><path d="m446 105 9 9 17-19" fill="none" stroke="#153f50" stroke-width="5" stroke-linecap="round"/>
-        <path d="M61 374v42h42M580 100V59h-42" fill="none" stroke="#6a9a9c" stroke-width="2"/>
-        <text x="61" y="344" fill="#b5d7d0" font-family="monospace" font-size="12" letter-spacing="3">ARCTIC FIELD NOTES</text>
-      </svg>
+    <div class="hero-art real-photo-preview">
+      <img src="../field-round/assets/arctic-pack/crop-222bb29b4d0e4bc04dee95df.png" width="512" height="512" alt="">
+      <span class="photo-credit">HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO).</span>
     </div>
     <div class="mission-picker">
+      <section class="explore-track-picker" id="explore-track-picker" hidden aria-labelledby="choose-track">
+        <div class="section-label"><h2 id="choose-track" data-i18n="chooseTrack">Vælg et billedspor</h2></div>
+        <div class="mode-grid" role="group" aria-labelledby="choose-track">
+          <button type="button" class="mode-card selected" id="track-starter" aria-pressed="true">
+            <span class="mode-icon"><svg aria-hidden="true"><use href="#icon-whale"/></svg></span>
+            <span><strong data-i18n="starterTrack">Startspor</strong><small id="track-starter-details"></small></span><span class="choice-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="mode-card" id="track-challenge" aria-pressed="false">
+            <span class="mode-icon"><svg aria-hidden="true"><use href="#icon-eye"/></svg></span>
+            <span><strong data-i18n="challengeTrack">Udfordring</strong><small id="track-challenge-details"></small></span><span class="choice-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
       <div class="section-label" id="choose-mission"><h2 data-i18n="choose">Vælg din mission</h2></div>
       <div class="mode-grid" id="mode-grid" role="group" aria-label="Activity">
         <button class="mode-card selected" id="mode-boxes" aria-pressed="true"><span class="mode-icon"><svg><use href="#icon-box"/></svg></span><span><strong data-i18n="drawMission">Tegn om dyrene</strong><small data-i18n="drawMissionSub">Tegn en firkant om hvert dyr, du ser.</small></span><span class="choice-dot"></span></button>
@@ -55,7 +63,7 @@
       </div>
       <div class="launch-row"><p data-i18n="noPressure">Du behøver ikke gætte. “Ved ikke” er også et godt svar.</p><button class="primary launch" id="start" data-i18n="start">Start en ny gruppe →</button><button class="secondary launch" id="resume" hidden data-i18n="resume">Fortsæt vores tur →</button></div>
       <p id="explore-description" class="privacy-note"></p>
-      <p class="round-link"><a href="../" data-i18n="practiceLink">Øv dig først</a></p>
+      <p class="round-link"><a href="../practice/" data-i18n="practiceLink">Øv dig først</a></p>
       <p class="privacy-note" data-i18n="anonymous">Ingen navne. Ingen point. Bare nysgerrighed.</p>
     </div>
   </section>
@@ -66,7 +74,8 @@
       <div class="picture-card">
         <div class="picture-heading"><div><span class="eyebrow" data-i18n="fieldPhoto">KIG GODT EFTER</span><h2 id="picture-title" data-i18n="look">Hvad gemmer sig i havet?</h2></div><span class="photo-number" id="photo-number"></span></div>
         <div class="canvas-holder" id="canvas-holder"><canvas id="annotation-canvas" tabindex="0" aria-label="Photograph. Drag to draw a box. Use the buttons for zoom and movement."></canvas><div class="loading-cover" id="loading" data-i18n="loading">Henter billede…</div><span id="view-label" class="view-label" data-i18n="closeUp">Tæt på</span><canvas id="minimap" width="132" height="132" title="Overview of the cropped patch"></canvas></div>
-        <div class="photo-tools"><div class="tool-group"><button id="zoom-out" class="tool" title="Zoom out" aria-label="Zoom out">−</button><button id="reset-view" class="tool view-reset" data-i18n="resetView">Startzoom</button><button id="zoom-in" class="tool" title="Zoom in" aria-label="Zoom in">+</button></div><div class="tool-group"><button id="pan-tool" class="tool" aria-pressed="false" data-i18n="movePhoto">✥ Flyt foto</button><button id="full-photo" class="tool" data-i18n="wholePhoto">Hele fotoet</button><button id="fullscreen" class="tool" aria-label="Fullscreen" title="Fullscreen"><svg><use href="#icon-fullscreen"/></svg></button></div></div>
+        <div class="photo-tools"><div class="tool-group"><button id="zoom-out" class="tool" title="Zoom out" aria-label="Zoom out">−</button><button id="reset-view" class="tool view-reset" data-i18n="wholePatch">Hele udsnittet</button><button id="zoom-in" class="tool" title="Zoom in" aria-label="Zoom in">+</button></div><div class="tool-group"><button id="pan-tool" class="tool" aria-pressed="false" data-i18n="movePhoto">✥ Flyt foto</button><button id="full-photo" class="tool" data-i18n="wholePhoto">Hele fotoet</button><button id="fullscreen" class="tool" aria-label="Fullscreen" title="Fullscreen"><svg><use href="#icon-fullscreen"/></svg></button></div></div>
+        <p class="photo-credit in-workspace">HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO).</p>
         <p class="picture-tip" id="picture-tip" data-i18n="drawTip">Træk fra et hjørne til et andet for at tegne. Zoom ud for at se mere.</p>
       </div>
       <aside class="answer-panel">
@@ -82,9 +91,23 @@
           </div>
           <p class="subtle species-tip" data-i18n="speciesTip">Vælg et dyr før du tegner, eller klik på en firkant for at ændre den.</p>
           <div class="edit-buttons"><button id="undo" class="secondary" data-i18n="undo">↶ Fortryd</button><button id="delete-box" class="secondary" data-i18n="remove">Slet firkant</button></div>
+          <div class="species-detail" id="species-detail" hidden>
+            <button class="species-detail-toggle" type="button" id="species-detail-toggle" aria-expanded="false" aria-controls="species-detail-panel">Hvilken art er det?</button>
+            <p class="species-detail-nudge" id="species-detail-nudge" hidden></p>
+            <div class="species-detail-panel" id="species-detail-panel" hidden>
+              <label for="species-detail-choice" id="species-detail-target"></label>
+              <select id="species-detail-choice" aria-describedby="species-detail-help"></select>
+              <p class="species-detail-help" id="species-detail-help"></p>
+            </div>
+            <label class="species-detail-additional">
+              <input id="species-detail-additional" type="checkbox" aria-describedby="species-detail-additional-help">
+              <span id="species-detail-additional-label"></span>
+            </label>
+            <p class="species-detail-help" id="species-detail-additional-help"></p>
+          </div>
         </div>
         <div class="answer-actions"><button class="primary save-next" id="save-next" data-i18n="saveNext">Gem & næste →</button><button class="secondary answer" id="no-animal" data-i18n="noAnimal">Jeg kan ikke se et dyr</button><button class="secondary answer unsure" id="unsure" data-i18n="unsure">Jeg er ikke sikker</button></div>
-        <div class="low-actions"><button id="hint" class="text-button" data-i18n="hint">Et lille hint?</button><button id="skip" class="text-button" data-i18n="skip">Spring over →</button></div>
+        <div class="low-actions"><button id="hint" class="text-button" aria-pressed="false" data-i18n="hint">Et lille hint?</button><button id="skip" class="text-button" data-i18n="skip">Spring over →</button></div>
         <p id="hint-message" class="hint-message" hidden></p>
         <div id="save-status" class="save-status" role="status" aria-live="polite"></div>
         <div class="kind-note"><span>✦</span><p data-i18n="kindNote">Nogle dyr er svære at se. Det er helt okay at være i tvivl.</p></div>
@@ -97,10 +120,14 @@
   <div id="error-screen" class="error-screen" hidden><h1 data-i18n="oops">Billederne kunne ikke indlæses</h1><p id="error-text"></p><button id="retry" class="primary" data-i18n="retry">Prøv igen</button></div>
 </main>
 <footer class="site-footer">
-  <span>ARCTIC DETECTIVES</span>
+  <div class="institute-credit">
+    <img src="../branding/ginr.webp" width="44" height="44" alt="">
+    <span><strong data-i18n="instituteName">Grønlands Naturinstitut</strong><small>Pinngortitaleriffik</small></span>
+  </div>
   <span id="dfo-credit" data-i18n="dfoCredit" hidden>HACS 2023 flyfotos © Fisheries and Oceans Canada (DFO).</span>
   <span data-i18n="localOnly">Svar gemmes i denne browser.</span>
   <button id="download-results" class="secondary small" data-i18n="downloadResults" hidden>Download svar</button>
+  <button id="download-observations" class="secondary small" type="button" hidden>Download observationer</button>
 </footer>
 <dialog id="info-dialog"><div class="dialog-heading"><h2 data-i18n="howItWorks">Sådan gør I</h2><button class="round close-dialog" aria-label="Close">×</button></div><ol class="how-list"><li data-i18n="help1">Kig efter dyr i billedet. I må gerne zoome og flytte rundt.</li><li data-i18n="help2">Tegn en firkant om hvert dyr. Vælg hval, sæl, hvalros eller ved ikke.</li><li data-i18n="help3">Tryk “Gem & næste”. Hvis du ikke kan se noget, eller er i tvivl, så brug de andre knapper.</li></ol><p class="kind-note" data-i18n="help4">Billeder kan være svære, også for voksne. Der er ingen konkurrence — jeres iagttagelser hjælper.</p><p class="subtle" data-i18n="keyboard">Tastatur: + / − zoom · mellemrum + træk flytter · Delete sletter valgt firkant · Ctrl+Z fortryder.</p><button class="primary close-dialog" data-i18n="gotIt">Det er forstået!</button></dialog>
 <dialog id="overview-dialog" class="overview-dialog"><div class="dialog-heading"><div><h2 data-i18n="wholePhoto">Hele fotoet</h2><p class="subtle" data-i18n="overviewHelp">Den gule firkant viser det udsnit, I arbejder med.</p></div><button class="round close-dialog" aria-label="Close">×</button></div><canvas id="overview-canvas"></canvas><button class="primary close-dialog" data-i18n="backToPicture">Tilbage til billedet</button></dialog>
