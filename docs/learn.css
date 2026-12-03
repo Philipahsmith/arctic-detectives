@@ -12,15 +12,15 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
-button, a { touch-action: manipulation; }
+button, a, select { touch-action: manipulation; }
 a { color: var(--teal); }
-button { font: inherit; }
-button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+button, select { font: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid #087987;
   outline-offset: 4px;
 }
 .learn-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem;
   padding: 1rem max(1rem, calc((100% - 1120px) / 2));
   border-bottom: 1px solid var(--line); background: var(--white);
 }
@@ -29,6 +29,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   border: 1px solid var(--line); border-radius: .65rem; padding: .59rem .9rem;
   background: var(--white); color: var(--ink); cursor: pointer; font-weight: 700;
 }
+.language { max-width: 100%; min-height: 2.6rem; }
+.language-note { color: var(--text); border-left: 3px solid var(--accent); background: var(--white); padding: .55rem .8rem; margin: 0 0 1rem; border-radius: .3rem; font-size: .9rem; }
 .primary { background: var(--teal); color: white; border-color: var(--teal); text-decoration: none; display: inline-block; }
 .secondary:hover, .language:hover { background: #dff0e8; }
 .primary:hover { background: #14464b; }

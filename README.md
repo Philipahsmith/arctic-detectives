@@ -7,7 +7,7 @@ Arctic Detectives is a small educational website developed at the Greenland Inst
 - **Practice** finding illustrated animals and drawing bounding boxes.
 - **Real observations** let you search aerial survey photographs for whales, seals and walruses.
 
-The website is available in Danish and English. Observations are saved locally in the browser and can help identify potential additional sightings for review.
+The website is available in Danish and English, with an initial Kalaallisut (Greenlandic) translation of the photo-annotation interface. Remaining untranslated text is shown in Danish. Observations are saved locally in the browser and can help identify potential additional sightings for review.
 
 ## Imagery and credits
 

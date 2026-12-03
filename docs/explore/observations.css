@@ -43,3 +43,27 @@
 #hint:hover, #hint[aria-pressed="true"] { background: #f8dfa1; }
 .dfo-credit { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .75rem; }
 .dfo-credit img { width: min(8.5rem, 100%); height: auto; }
+
+/* Match the existing header controls; do not use the full-width form select style. */
+.header-right #language {
+  width: auto;
+  min-width: 0;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.language-note {
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: .4rem clamp(16px, 4vw, 64px);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+@media (max-width: 380px) {
+  .header-right #language { font-size: 11px; padding: 6px 4px; }
+  .site-header { gap: 6px; }
+}

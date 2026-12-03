@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f7f4">
   <title>Øv dig · Arktisdetektiver</title>
-  <link rel="stylesheet" href="../learn.css?v=credit-small">
+  <link rel="stylesheet" href="../learn.css?v=kalaallisut-1">
   <link rel="stylesheet" href="./practice.css?v=boxes-8">
   <script src="./scenes.js?v=boxes-8" defer></script>
-  <script src="./practice.js?v=boxes-8" defer></script>
+  <script src="./practice.js?v=kalaallisut-1" defer></script>
 </head>
 <body>
   <header class="learn-header">
     <a class="wordmark" id="brand" href="../">Arktisdetektiver</a>
-    <button class="language" type="button" id="language">English</button>
+    <select class="language" id="language" aria-label="Sprog / Language">
+      <option value="da" lang="da">Dansk</option>
+      <option value="en" lang="en">English</option>
+      <option value="kl" lang="kl">Kalaallisut</option>
+    </select>
   </header>
   <main class="practice-main">
+    <p class="language-note" id="language-note" lang="da" hidden>Grønlandsk er under oversættelse. Øvrig tekst vises på dansk.</p>
     <div class="practice-head">
       <h1 id="heading" tabindex="-1">Øv dig</h1>
       <span class="practice-progress" id="progress"></span>

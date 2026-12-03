@@ -48,15 +48,45 @@ const TEXT = {
     back:'← Back',takeBreak:'Take a break',fieldPhoto:'TAKE A CLOSER LOOK',look:'What is hiding in the ocean?',loading:'Loading picture…',closeUp:'Close up',wholePatch:'Whole patch',resetView:'Start view',movePhoto:'✥ Move photo',wholePhoto:'Whole photo',drawTip:'Drag from one corner to the other to draw. Zoom out to see more.',spotTip:'Zoom and move the photo if you need to see more.',drawTask:'Draw around each animal',drawTaskSub:'One box for each animal. Try to include the whole animal without too much water.',spotTask:'Can you see an animal?',spotTaskSub:'Look carefully. There might be one animal, several animals — or you might not see anything.',whichAnimal:'Which animal?',speciesTip:'Choose an animal before drawing, or click a box to change its label.',undo:'↶ Undo',remove:'Delete box',saveNext:'Save & next →',yesAnimal:'Yes, I see an animal! →',noAnimal:'I can’t see an animal',unsure:'I’m not sure',hint:'A little hint?',hideHint:'Hide hint',skip:'Skip picture →',kindNote:'Some animals are hard to see. It is completely okay to be unsure.',
     wellDone:'THANK YOU FOR YOUR SHARP EYES',thankYou:'What an adventure!',allSaved:'Your answers are saved. You can come back and look again later.',continue:'Keep exploring →',newTeam:'A new team',howItWorks:'How to explore',help1:'Look for animals in the picture. You can zoom and move around.',help2:'Draw a box around each animal. Choose whale, seal, walrus or not sure.',help3:'Press “Save & next”. If you can’t see anything, or you are unsure, use the other buttons.',help4:'Pictures can be difficult, even for grown-ups. This is not a competition — your observations help.',keyboard:'Keyboard: + / − zoom · Space + drag moves · Delete removes the selected box · Ctrl+Z undoes.',gotIt:'Let’s explore!',overviewHelp:'The yellow box shows the patch you are working on.',backToPicture:'Back to our picture',cancel:'Cancel',yesContinue:'Yes, continue',
     practice:'PRACTICE DRAWINGS',survey:'AERIAL PHOTOS',practiceToast:'These are drawings to practise with, not real aerial photographs.',saved:'Saved ✓',draftLocal:'Draft saved on this device',drawFirst:'Draw at least one box, or choose another answer.',removeFirst:'There are still boxes. Save them, or delete them first.',hintFound:'A yellow ring shows a place to look. There may be more animals in the picture.',hintEmpty:'Zoom in a little and look for a distinct body shape among the waves or ice. Choose “I’m not sure” if you can’t tell.',progress:'{n} of {total} pictures explored',finalCount:'You explored {n} pictures together.',boxCount:'{n} boxes',reachedEnd:'You have seen every picture. You can go back and look again.',newTeamTitle:'Start a new team?',newTeamText:'This will replace the saved adventure for this image pack in this browser.',oops:'The pictures could not be loaded',retry:'Try again'
+  },
+  // Initial Kalaallisut translation provided by Else Løvstrøm.
+  // Only translated phrases are listed; all remaining text falls back to Danish.
+  kl: {
+    look:'sunaana imaaniittoq?',
+    drawTask:'Uumasut tamaasa titartaaffigikkit',
+    drawTaskSub:'uumasut ataasiakkaarlugit kipparissuliorfigikkit',
+    whichAnimal:'Uumasoq sorleq?',
+    boxCount:'{n} kipparissut',
+    whale:'Arfeq',seal:'Puisi',walrus:'Aaveq',unknown:'Naluara',
+    speciesTip:'Uumasut arlaat toqqaqqaarlugu kipparissuliortassaatit',
+    undo:'↶ Peqqissimineq',
+    remove:'Kipparissoq piiaruk',
+    saveNext:'Toqqoruk & Tullianut →',
+    noAnimal:'Uumasoqarpasinngilaq',unsure:'Nalornivunga',
+    hint:'Tikkuussissut?',skip:'Qaangiinnaruk →',
+    kindNote:'Uumasut ilai takujuminaapput. Nalornineq aamma ajunngilaq.',
+    wholePatch:'Tamakkerlugu',
+    movePhoto:'✥ Asseq nikisiuk',wholePhoto:'Asseq tamakkerlugu',
+    drawTip:'Titartaaniarlutit teqeqquaniit teqeqquanukartiguk tikkuut. Asseq alliseqqissavat takusaqaqqinniaruit.'
   }
 };
 const ls = {
   get(k, fallback=null) {try {const x=localStorage.getItem(k);return x===null?fallback:JSON.parse(x);}catch{return fallback;}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}},
 };
-let lang=ls.get('arctic.pages.language','da'); if(!TEXT[lang])lang='da';
-const t=(key,args={}) => Object.entries(args).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',v),TEXT[lang][key]||key);
 const query = new URLSearchParams(location.search);
+const languageKey = 'arctic.pages.language';
+const requestedLanguage = query.get('lang');
+const supportedLanguage = value => Object.hasOwn(TEXT, value);
+let lang = supportedLanguage(requestedLanguage) ? requestedLanguage : ls.get(languageKey, 'da');
+if (!supportedLanguage(lang)) lang = 'da';
+if (supportedLanguage(requestedLanguage)) ls.set(languageKey, lang);
+const t = (key,args={}) => Object.entries(args).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',v),TEXT[lang][key] ?? TEXT.da[key] ?? key);
+const textLanguage = key => Object.hasOwn(TEXT[lang], key) ? lang : 'da';
+function setText(element,key,args={}) {
+  element.textContent = t(key,args);
+  element.lang = textLanguage(key);
+}
 const exploreTracks = ['starter', 'challenge'];
 const trackSessions = new Map();
 let track = exploreTracks[0];
@@ -64,7 +94,7 @@ let block = null;
 let pack=null,session=null,mode=ls.get('arctic.pages.mode','boxes'),index=0,current=null,image=null;
 let boxes=[],selection=new Set(),selecting=false,species='unknown',undoStack=[],hintPoints=[],hintVisible=false,hintUsed=false,overviewUsed=false;
 let scale=1,ox=0,oy=0,canvasW=1,canvasH=1,drag=null,pan=false,space=false,saving=false,loadSequence=0;
-let entered=Date.now(),elapsedBase=0,dirty=false,toastTimer;
+let entered=Date.now(),elapsedBase=0,dirty=false,toastTimer,statusKey='',statusError=false,celebrationEnd=false;
 const colors={whale:'#8ce1d7',seal:'#f5ce76',walrus:'#f0a589',unknown:'#ffffff'};
 const ageLabels = {unknown:'ageUnknown', adult:'ageAdult', calf:'ageCalf'};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -74,37 +104,54 @@ const canvas=$('annotation-canvas'),ctx=canvas.getContext('2d');
 function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(t('packUnavailable')));im.src=url;});}
 function show(section){for(const id of ['welcome','workspace','celebration','error-screen'])$(id).hidden=id!==section;}
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4200);}
-function status(msg,error=false){$('save-status').textContent=msg;$('save-status').classList.toggle('error',error);}
+function status(key,error=false){
+  statusKey=key;statusError=error;
+  setText($('save-status'),key);
+  $('save-status').classList.toggle('error',error);
+}
 function applyLanguage(){
   document.documentElement.lang=lang;document.title=t('brand')+' · Arctic Detectives';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key==='hero')el.innerHTML=t(key);else el.textContent=t(key);});
-  $('language').textContent=lang==='da'?'English':'Dansk';
-  if(pack){$('pack-badge').textContent=t(pack.demo?'practice':'survey');$('pack-badge').className='pill '+(pack.demo?'demo':'live');}
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    if(key==='hero'){el.innerHTML=t(key);el.lang=textLanguage(key);}
+    else setText(el,key);
+  });
+  $('language').value=lang;
+  $('language-note').hidden=lang!=='kl';
+  status(statusKey,statusError);
+  if(pack){setText($('pack-badge'),pack.demo?'practice':'survey');$('pack-badge').className='pill '+(pack.demo?'demo':'live');}
   $('choose-mission').hidden = !!block;
   $('mode-grid').hidden = !!block;
   $('pilot-setup').hidden = !block;
   $('dfo-credit').hidden = !pack || pack.demo;
   if (block) {
-    $('pilot-instructions').textContent = t('pilotInfo', {block, count: pack.assignments[block].length});
-    $('start').textContent = t('pilotStart');
-    $('resume').textContent = t('pilotResume');
+    setText($('pilot-instructions'),'pilotInfo',{block,count:pack.assignments[block].length});
+    setText($('start'),'pilotStart');
+    setText($('resume'),'pilotResume');
   }
   updateMode();updateControls();
   updateExploreLabels();
-  if(session)updateProgress();
+  if(session) {
+    updateProgress();
+    if(!$('celebration').hidden){
+      setText($('final-count'),'finalCount',{n:Object.keys(session.responses).length});
+      setText($('continue'),celebrationEnd?'backToPicture':'continue');
+      if(!pack?.batch_size) setText($('completion-message'),block?'exportReminder':'allSaved');
+    }
+  }
   if(current){
-    $('hint').textContent = t(hintVisible ? 'hideHint' : 'hint');
-    if(hintVisible) $('hint-message').textContent = t(hintPoints.length ? 'hintFound' : 'hintEmpty');
+    setText($('hint'),hintVisible?'hideHint':'hint');
+    if(hintVisible) setText($('hint-message'),hintPoints.length?'hintFound':'hintEmpty');
     draw();
   }
 }
 function updateMode(){
   for(const m of ['boxes','spot']){$('mode-'+m).classList.toggle('selected',mode===m);$('mode-'+m).setAttribute('aria-pressed',String(mode===m));}
   $('box-controls').hidden=mode==='spot';
-  $('task-title').textContent=t(mode==='spot'?'spotTask':'drawTask');
-  $('task-description').textContent = t(block ? 'pilotDraw' : mode === 'spot' ? 'spotTaskSub' : 'drawTaskSub');
-  $('picture-tip').textContent=t(mode==='spot'?'spotTip':'drawTip');
-  $('save-next').textContent=t(mode==='spot'?'yesAnimal':'saveNext');
+  setText($('task-title'),mode==='spot'?'spotTask':'drawTask');
+  setText($('task-description'),block?'pilotDraw':mode==='spot'?'spotTaskSub':'drawTaskSub');
+  setText($('picture-tip'),mode==='spot'?'spotTip':'drawTip');
+  setText($('save-next'),mode==='spot'?'yesAnimal':'saveNext');
   $('canvas-holder').classList.toggle('moving',pan||mode==='spot'||space);
   $('canvas-holder').classList.toggle('selecting-boxes', selecting && mode === 'boxes' && !pan && !space);
 }
@@ -206,19 +253,19 @@ function updateExploreLabels() {
       const button = $('track-' + name);
       button.classList.toggle('selected', track === name);
       button.setAttribute('aria-pressed', String(track === name));
-      $('track-' + name + '-details').textContent = t(name + 'Details', { count: pack.tracks[name].length });
+      setText($('track-'+name+'-details'),name+'Details',{count:pack.tracks[name].length});
     }
   }
   const previous = savedSession();
   const complete = sessionComplete(previous);
   const next = previous && !previous.remaining.length ? 'startCycle' : 'nextSet';
-  document.querySelector('[data-i18n="intro"]').textContent = t('exploreIntro');
+  setText(document.querySelector('[data-i18n="intro"]'),'exploreIntro');
   const total = pack.tracks?.[track].length ?? pack.cases.length;
-  $('explore-description').textContent = t('exploreDescription', {total, size: Math.min(pack.batch_size, total)});
-  $('start').textContent = t(previous ? next : 'startSet');
-  $('resume').textContent = t('resumeSet');
-  $('new-team').textContent = t(complete ? next : 'exploreHome');
-  $('completion-message').textContent = t(complete ? (previous.remaining.length ? 'setComplete' : 'allComplete') : 'pauseExplore');
+  setText($('explore-description'),'exploreDescription',{total,size:Math.min(pack.batch_size,total)});
+  setText($('start'),previous?next:'startSet');
+  setText($('resume'),'resumeSet');
+  setText($('new-team'),complete?next:'exploreHome');
+  setText($('completion-message'),complete?(previous.remaining.length?'setComplete':'allComplete'):'pauseExplore');
 }
 
 function persistSession() {
@@ -291,7 +338,7 @@ function storeDraft() {
   if (!current || !session || !dirty) return;
   session.drafts[current.id] = answerPayload();
   const saved = persistSession();
-  status(t(saved ? 'draftLocal' : 'storageUnavailable'), !saved);
+  status(saved?'draftLocal':'storageUnavailable',!saved);
 }
 
 function changed() {
@@ -308,7 +355,7 @@ async function openCase(nextIndex) {
   drag = null;
   dirty = false;
   index = nextIndex;
-  $('loading').textContent = t('loading');
+  setText($('loading'),'loading');
   $('loading').hidden = false;
   updateProgress();
   updateControls();
@@ -336,26 +383,27 @@ async function openCase(nextIndex) {
     entered = Date.now();
     dirty = !!draft;
     $('hint-message').hidden = true;
-    $('hint').textContent = t('hint');
+    setText($('hint'),'hint');
     $('hint').setAttribute('aria-pressed', 'false');
     $('loading').hidden = true;
     resizeCanvas(true);
     updateControls();
-    status(dirty ? t('draftLocal') : committed ? t('saved') : '');
+    status(dirty?'draftLocal':committed?'saved':'');
   } catch {
     if (sequence === loadSequence) {
       show('error-screen');
-      $('error-text').textContent = t('packUnavailable');
+      setText($('error-text'),'packUnavailable');
     }
   }
 }
 function updateProgress(){
   if(!session)return;
   const n=Object.keys(session.responses).length,total=session.order.length;
-  $('team-name').textContent = block ? session.reviewer : (lang === 'da' ? 'Gruppe ' : 'Team ') + session.number;
+  $('team-name').textContent = block ? session.reviewer : (lang==='en'?'Team ':'Gruppe ')+session.number;
+  $('team-name').lang = lang==='en'?'en':'da';
   $('download-results').hidden = !block || n === 0;
   updateObservationDownload();
-  $('progress-text').textContent=t('progress',{n,total});$('progress-bar').style.width=(n/total*100)+'%';
+  setText($('progress-text'),'progress',{n,total});$('progress-bar').style.width=(n/total*100)+'%';
   $('photo-number').textContent=String(index+1).padStart(2,'0')+' / '+total;
   $('back').disabled=saving||index===0;
 }
@@ -369,9 +417,12 @@ function updateControls(){
     el.setAttribute('aria-pressed', String(matching));
     el.disabled = saving || (selecting && !edited.length);
   });
-  $('box-count').textContent=boxes.length===1?(lang==='da'?'1 firkant':'1 box'):t('boxCount',{n:boxes.length});$('undo').disabled=saving||!undoStack.length;
+  if(boxes.length===1){
+    $('box-count').textContent=lang==='en'?'1 box':lang==='kl'?'1 kipparissoq':'1 firkant';
+    $('box-count').lang=lang;
+  }else setText($('box-count'),'boxCount',{n:boxes.length});$('undo').disabled=saving||!undoStack.length;
   $('delete-box').disabled = saving || !edited.length;
-  $('delete-box').textContent = t(edited.length > 1 ? 'deleteBoxes' : 'remove');
+  setText($('delete-box'),edited.length>1?'deleteBoxes':'remove');
   $('pan-tool').setAttribute('aria-pressed',String(pan));
   for(const id of ['save-next','no-animal','unsure','skip','finish','back'])$(id).disabled=saving||!current;
   if(session)$('back').disabled=saving||!current||index===0;
@@ -403,10 +454,10 @@ function updateSelectionControls(enabled, targets) {
   const button = $('select-boxes');
   button.hidden = !canSelect;
   button.disabled = saving;
-  button.textContent = t('boxSelect');
+  setText(button,'boxSelect');
   button.setAttribute('aria-pressed', String(selecting));
   $('box-select-tip').hidden = !canSelect || !selecting;
-  $('box-select-tip').textContent = t('boxSelectTip');
+  setText($('box-select-tip'),'boxSelectTip');
   $('selected-box-count').hidden = !canSelect || !selection.size;
   $('selected-box-count').textContent = selection.size
     ? t(selection.size === 1 ? 'boxSelected' : 'boxesSelected', {count: selection.size}) : '';
@@ -618,7 +669,7 @@ function draw(){
   }
   if(hintVisible){ctx.strokeStyle='#f9cf76';ctx.lineWidth=3;ctx.setLineDash([6,5]);for(const p of hintPoints){ctx.beginPath();ctx.arc(ox+p.x*scale,oy+p.y*scale,Math.max(18,14*scale),0,Math.PI*2);ctx.stroke();}ctx.setLineDash([]);}
   ctx.restore();
-  $('view-label').textContent=t(scale<minScale()*1.1?'wholePatch':'closeUp');
+  setText($('view-label'),scale<minScale()*1.1?'wholePatch':'closeUp');
   const mm=$('minimap'),mc=mm.getContext('2d'),ms=Math.min(mm.width/current.width,mm.height/current.height);
   const mx=(mm.width-current.width*ms)/2,my=(mm.height-current.height*ms)/2;
   mc.fillStyle='#123744';mc.fillRect(0,0,mm.width,mm.height);mc.drawImage(image,mx,my,current.width*ms,current.height*ms);
@@ -780,10 +831,11 @@ async function previous() {
 }
 
 function finishAdventure(end = false) {
+  celebrationEnd = end;
   updateProgress();
-  $('final-count').textContent = t('finalCount', {n: Object.keys(session.responses).length});
-  $('completion-message').textContent = t(block ? 'exportReminder' : 'allSaved');
-  $('continue').textContent = t(end ? 'backToPicture' : 'continue');
+  setText($('final-count'),'finalCount',{n:Object.keys(session.responses).length});
+  setText($('completion-message'),block?'exportReminder':'allSaved');
+  setText($('continue'),end?'backToPicture':'continue');
   show('celebration');
   if (pack.batch_size) updateExploreLabels();
   else if (end) toast(t('reachedEnd'));
@@ -812,8 +864,8 @@ function getHint() {
   hintVisible = !hintVisible;
   hintPoints = current.reference_points;
   $('hint-message').hidden = !hintVisible;
-  $('hint-message').textContent = t(hintPoints.length ? 'hintFound' : 'hintEmpty');
-  $('hint').textContent = t(hintVisible ? 'hideHint' : 'hint');
+  setText($('hint-message'),hintPoints.length?'hintFound':'hintEmpty');
+  setText($('hint'),hintVisible?'hideHint':'hint');
   $('hint').setAttribute('aria-pressed', String(hintVisible));
   if (hintVisible) {
     hintUsed = true;
@@ -848,7 +900,17 @@ async function showOverview() {
   }
 }
 
-$('language').onclick=()=>{lang=lang==='da'?'en':'da';ls.set('arctic.pages.language',lang);applyLanguage();};
+$('language').onchange=()=>{
+  if (!supportedLanguage($('language').value)) return;
+  lang=$('language').value;
+  ls.set(languageKey,lang);
+  const url=new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang',lang);
+    history.replaceState(history.state,'',url);
+  }
+  applyLanguage();
+};
 for(const m of ['boxes','spot'])$('mode-'+m).onclick=()=>setMode(m);
 for (const name of exploreTracks) $('track-' + name).onclick = () => setExploreTrack(name);
 $('start').onclick = async () => {

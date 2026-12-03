@@ -30,20 +30,39 @@ const copy = {
 };
 
 const key = "arctic.pages.language";
+const supported = ["da", "en", "kl"];
 let lang = "da";
-try { lang = JSON.parse(localStorage.getItem(key)) === "en" ? "en" : "da"; } catch {}
+try {
+  const stored = JSON.parse(localStorage.getItem(key));
+  if (supported.includes(stored)) lang = stored;
+} catch {}
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+if (supported.includes(requestedLanguage)) {
+  lang = requestedLanguage;
+  try { localStorage.setItem(key, JSON.stringify(lang)); } catch {}
+}
 const language = document.getElementById("language");
 function render() {
-  document.documentElement.lang = lang;
-  document.title = copy[lang].brand;
-  language.textContent = lang === "da" ? "English" : "Dansk";
+  // This page has not yet been translated to Kalaallisut. Keep its Danish copy
+  // while retaining the choice for the translated photo workspace.
+  const displayedLanguage = lang === "kl" ? "da" : lang;
+  document.documentElement.lang = displayedLanguage;
+  document.title = copy[displayedLanguage].brand;
+  language.value = lang;
+  document.getElementById("language-note").hidden = lang !== "kl";
   document.querySelectorAll("[data-copy]").forEach(element => {
-    element.textContent = copy[lang][element.dataset.copy];
+    element.textContent = copy[displayedLanguage][element.dataset.copy];
   });
 }
-language.addEventListener("click", () => {
-  lang = lang === "da" ? "en" : "da";
+language.addEventListener("change", () => {
+  if (!supported.includes(language.value)) return;
+  lang = language.value;
   try { localStorage.setItem(key, JSON.stringify(lang)); } catch {}
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) {
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+  }
   render();
 });
 render();

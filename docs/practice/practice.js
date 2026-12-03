@@ -65,10 +65,26 @@ const copy = {
     move: 'Move image', undo: 'Undo box',
     unavailable: 'The practice pictures could not be loaded.',
   },
+  // Only directly matching terms from Else's supplied translations. All other
+  // practice instructions remain in Danish until reviewed translations arrive.
+  kl: {
+    whale: 'Arfeq', seal: 'Puisi', walrus: 'Aaveq',
+    full: 'Tamakkerlugu',
+    several: 'uumasut ataasiakkaarlugit kipparissuliorfigikkit',
+  },
 };
 
+const supported = ['da', 'en', 'kl'];
 let language = 'da';
-try { language = JSON.parse(localStorage.getItem(languageKey)) === 'en' ? 'en' : 'da'; } catch {}
+try {
+  const stored = JSON.parse(localStorage.getItem(languageKey));
+  if (supported.includes(stored)) language = stored;
+} catch {}
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+if (supported.includes(requestedLanguage)) {
+  language = requestedLanguage;
+  try { localStorage.setItem(languageKey, JSON.stringify(language)); } catch {}
+}
 let index = 0;
 let paintedScene = null;
 let focusPoint;
@@ -77,12 +93,14 @@ let pointer;
 const records = scenes.map(() => ({
   hits: new Map(), checked: false, category: null, clue: false, feedback: '', zoom: 0, panning: false, rejected: null,
 }));
-const words = () => copy[language];
+const displayedLanguage = () => language === 'kl' ? 'da' : language;
+const words = () => ({...copy[displayedLanguage()], ...copy[language]});
+const textLang = key => language === 'kl' && Object.hasOwn(copy.kl, key) ? 'kl' : displayedLanguage();
 const current = () => scenes[index];
 const record = () => records[index];
 const finale = scene => scene.targets.some(target => christmasCategories.includes(target.type));
 const nextTarget = () => current().targets.findIndex((_, target) => !record().hits.has(target));
-const local = value => value?.[language] || '';
+const local = value => value?.[language] || value?.[displayedLanguage()] || '';
 
 function reposition(element, x, y) {
   element.style.left = x + '%';
@@ -174,6 +192,7 @@ function updateCategories() {
   for (const button of palette.children) {
     const category = button.dataset.category;
     button.textContent = words()[category];
+    button.lang = textLang(category);
     button.setAttribute('aria-pressed', String(record().category === category));
   }
 }
@@ -199,12 +218,18 @@ function updateZoom() {
 
 function render() {
   const dictionary = words();
-  document.documentElement.lang = language;
+  // The surrounding page is still Danish when the partial translation is active.
+  document.documentElement.lang = displayedLanguage();
   document.title = dictionary.heading + ' · ' + dictionary.brand;
+  find('language').value = language;
+  find('language-note').hidden = language !== 'kl';
   for (const [element, key] of [
-    ['brand','brand'],['heading','heading'],['language','language'],['next','next'],
+    ['brand','brand'],['heading','heading'],['next','next'],
     ['previous','previous'],['real','real'],['skip-practice','skip'],['fit','full'],['pan','move'],['undo','undo'],
-  ]) find(element).textContent = dictionary[key];
+  ]) {
+    find(element).textContent = dictionary[key];
+    find(element).lang = textLang(key);
+  }
   if (!scenes.length) {
     find('exercise').hidden = true;
     find('navigation').hidden = true;
@@ -234,6 +259,7 @@ function render() {
   find('check').textContent = dictionary[n || christmas ? 'doneSearching' : 'noAnimals'];
   const status = state.feedback;
   find('feedback').textContent = status === 'incomplete' ? dictionary.incomplete(total - n) : (dictionary[status] || '');
+  find('feedback').lang = textLang(status);
   find('hint').textContent = dictionary[state.clue ? 'hide' : 'hint'];
   find('hint').setAttribute('aria-pressed', String(state.clue));
   find('previous').disabled = index === 0;
@@ -437,9 +463,15 @@ find('check').addEventListener('click', () => {
     : 'incomplete';
   render();
 });
-find('language').addEventListener('click', () => {
-  language = language === 'da' ? 'en' : 'da';
+find('language').addEventListener('change', () => {
+  if (!supported.includes(find('language').value)) return;
+  language = find('language').value;
   try { localStorage.setItem(languageKey, JSON.stringify(language)); } catch {}
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', language);
+    history.replaceState(null, '', url);
+  }
   render();
 });
 render();

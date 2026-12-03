@@ -11,7 +11,7 @@
     ringed_seal: {family: 'seal', en: 'Ringed seal', da: 'Ringsæl'},
     bearded_seal: {family: 'seal', en: 'Bearded seal', da: 'Remmesæl'},
     seal_unspecified: {family: 'seal', en: 'Seal, species unknown', da: 'Sæl, art ukendt'},
-    walrus: {family: 'walrus', en: 'Walrus', da: 'Hvalros'},
+    walrus: {family: 'walrus', en: 'Walrus', da: 'Hvalros', kl: 'Aaveq'},
     unknown: {family: null, en: 'Unsure about species', da: 'Usikker på arten'},
   };
 
@@ -65,7 +65,7 @@
   let mixedOption;
 
   function label(detail, lang) {
-    return details[detail]?.[lang === 'da' ? 'da' : 'en'] || '';
+    return details[detail]?.[lang] ?? details[detail]?.da ?? '';
   }
 
   function option(detail, text) {
@@ -101,8 +101,9 @@
     if (root.hidden) open = false;
     if (root.hidden) return;
 
-    const lang = options.lang === 'da' ? 'da' : 'en';
-    const words = copy[lang];
+    const lang = options.lang;
+    const words = copy[lang] || copy.da;
+    root.lang = lang === 'en' ? 'en' : 'da';
     toggle.disabled = Boolean(options.saving);
     toggle.textContent = open ? words.close : words.open;
     toggle.setAttribute('aria-expanded', String(open));

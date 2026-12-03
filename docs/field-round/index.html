@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arktisdetektiver · Arctic Detectives</title>
-  <link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script>
+  <link rel="stylesheet" href="../style.css"><script src="../app.js?v=kalaallisut-1" defer></script>
+  <style>
+    #language { cursor:pointer; min-width:0; max-width:125px; }
+    #language-note { max-width:700px; margin:12px auto 0; font-size:13px; color:var(--muted); text-align:center; }
+    @media(max-width:400px) { .site-header {gap:4px;padding:0 9px} .site-header .brand {gap:5px;font-size:15px} #language {max-width:112px;padding:6px} }
+  </style>
 </head>
 <body>
 <svg class="symbol-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -16,9 +21,10 @@
 </defs></svg>
 <header class="site-header">
   <a class="brand" href="#" id="home-link"><span class="brand-icon"><svg><use href="#icon-whale"/></svg></span><span data-i18n="brand">Arktisdetektiver</span></a>
-  <div class="header-right"><span id="pack-badge" class="pill">…</span><button id="language" class="quiet small" aria-label="Change language">English</button><button id="help" class="round" title="Help">?</button></div>
+  <div class="header-right"><span id="pack-badge" class="pill">…</span><select id="language" class="quiet small" aria-label="Sprog / Language"><option value="da" lang="da">Dansk</option><option value="en" lang="en">English</option><option value="kl" lang="kl">Kalaallisut</option></select><button id="help" class="round" title="Help">?</button></div>
 </header>
 <main>
+  <p id="language-note" lang="da" role="status" hidden>Grønlandsk er under oversættelse. Øvrig tekst vises på dansk.</p>
   <section id="welcome" class="welcome" hidden>
     <div class="hero-copy">
       

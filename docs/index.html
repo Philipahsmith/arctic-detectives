@@ -4,15 +4,20 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Spot whales, seals and walruses in Arctic practice illustrations and real aerial survey photos.">
   <title>Arktisdetektiver · Arctic Detectives</title>
-  <link rel="stylesheet" href="./learn.css?v=credit-small">
-  <script src="./home.js" defer></script>
+  <link rel="stylesheet" href="./learn.css?v=kalaallisut-1">
+  <script src="./home.js?v=kalaallisut-1" defer></script>
 </head>
 <body class="landing">
   <header class="learn-header">
     <a href="./" class="wordmark" data-copy="brand">Arktisdetektiver</a>
-    <button type="button" class="language" id="language" aria-label="Switch language">English</button>
+    <select class="language" id="language" aria-label="Sprog / Language">
+      <option value="da" lang="da">Dansk</option>
+      <option value="en" lang="en">English</option>
+      <option value="kl" lang="kl">Kalaallisut</option>
+    </select>
   </header>
   <main class="landing-main">
+    <p class="language-note" id="language-note" lang="da" hidden>Grønlandsk er under oversættelse. Øvrig tekst vises på dansk.</p>
     <div class="landing-title">
       <h1 data-copy="title">Hvad kan du få øje på fra luften?</h1>
       <p data-copy="intro">Lær at se forskel på hvaler, sæler og hvalrosser. Prøv så at finde dem på rigtige flyfotos.</p>
@@ -38,12 +43,12 @@
     <div class="landing-details">
       <div class="institute">
         <img src="./branding/ginr.webp" alt="" width="52" height="52">
-        <span><strong data-copy="institute">Grønlands Naturinstitut</strong><small>Pinngortitaleriffik</small></span>
+        <span><strong data-copy="institute">Grønlands Naturinstitut</strong><small lang="kl">Pinngortitaleriffik</small></span>
       </div>
       <div class="site-links">
         <div class="dfo-attribution">
           <img src="./branding/dfo.webp" width="96" height="24" alt="">
-          <span class="dfo-line">HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO).</span>
+          <span class="dfo-line" lang="en">HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO).</span>
         </div>
         <a href="./field-round/" data-copy="field">Åbn undersøgelsesrunden med deltagerkode</a>
       </div>
