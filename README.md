@@ -13,4 +13,3 @@ The website is available in Danish and English, with an initial Kalaallisut (Gre
 
 HACS 2023 aerial imagery © Fisheries and Oceans Canada (DFO). A small, screened selection of images is used with permission.
 
-Many thanks to Cortney Watt and DFO for making this possible!
