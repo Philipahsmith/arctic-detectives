@@ -52,6 +52,8 @@ const TEXT = {
   // Initial Kalaallisut translation provided by Else Løvstrøm.
   // Only translated phrases are listed; all remaining text falls back to Danish.
   kl: {
+    back: '← Uterit',
+    takeBreak: 'Unillatsiarneq',
     look:'sunaana imaaniittoq?',
     drawTask:'Uumasut tamaasa titartaaffigikkit',
     drawTaskSub:'uumasut ataasiakkaarlugit kipparissuliorfigikkit',

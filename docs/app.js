@@ -18,6 +18,8 @@ const TEXT = {
     practice:'PRACTICE DRAWINGS',survey:'AERIAL PHOTOS',practiceToast:'These are drawings to practise with, not real aerial photographs.',saved:'Saved ✓',draftLocal:'Draft saved on this device',drawFirst:'Draw at least one box, or choose another answer.',removeFirst:'There are still boxes. Save them, or delete them first.',hintFound:'A previous mark is near the yellow ring. It is a clue, not a certain answer.',hintEmpty:'There is no previous mark here. That does not prove there is no animal.',progress:'{n} of {total} pictures explored',finalCount:'You explored {n} pictures together.',boxCount:'{n} boxes',reachedEnd:'You have seen every picture. You can go back and look again.',newTeamTitle:'Start a new team?',newTeamText:'This will replace the saved adventure for this image pack in this browser.',oops:'The pictures could not be loaded',retry:'Try again'
   },
   kl: {
+    back: '← Uterit',
+    takeBreak: 'Unillatsiarneq',
     // Partial Kalaallisut translation: wording supplied by Else Løvstrøm.
     look:'sunaana imaaniittoq?',
     drawTask:'Uumasut tamaasa titartaaffigikkit',
